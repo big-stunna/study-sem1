@@ -34,22 +34,7 @@ int main(void) {
     return 0;
 }
 ''', run=True)
-s += [H2('1.2 Reading input into a structure')]
-s += CODE('''
-#include <stdio.h>
-
-struct student { int roll; char name[20]; float fees; };
-
-int main(void) {
-    struct student s;
-    scanf("%d", &s.roll);              /* & needed for int/float members       */
-    scanf("%19s", s.name);             /* no & for a char-array member         */
-    scanf("%f", &s.fees);
-    printf("%d %s %.2f\\n", s.roll, s.name, s.fees);
-    return 0;
-}
-''', run=True, stdin='7 Rahul 45000\n', label='input: 7 Rahul 45000')
-s += [H2('1.3 typedef — a shorter type name')]
+s += [H2('1.2 typedef — a shorter type name')]
 s += [P('`typedef` gives an existing type a new name. With structures it removes the need to write the word `struct` every time.')]
 s += CODE('''
 #include <stdio.h>
@@ -65,7 +50,7 @@ int main(void) {
     return 0;
 }
 ''', run=True)
-s += [H2('1.4 Memory layout and padding')]
+s += [H2('1.3 Memory layout and padding')]
 s += [P('For speed, a compiler aligns each member to a multiple of its own size, inserting unused <b>padding</b> bytes. So the size of a struct can be larger than the sum of its members, and <b>member order</b> can change it. Never assume `sizeof` equals the sum.')]
 s += CODE('''
 #include <stdio.h>
@@ -80,45 +65,6 @@ int main(void) {
 }
 ''', run=True, label='Same members, different order → different size (typical 4-byte int)')
 s += RECALL(['A struct groups members of different types; the definition allocates no memory, a variable does.', 'Access members with the dot operator: `var.member`.', 'Structs can be assigned with `=` but not compared with `==`.', 'Char-array members need `strcpy`, not `=`.', '`typedef` removes the need to write `struct` each time.', 'Padding can make `sizeof(struct)` bigger than the sum of its members.'])
-s += QA('g', 'Declare a structure `book` with title (char[50]), price (float) and pages (int). In `main()`, declare one variable, initialise it and print all fields.', [('steps', ['Define the struct with the three members (and the closing semicolon).', 'Declare a variable and use an initialiser list in the same order as the members.', 'Print the members with the dot operator.'])],
-        code=CODE('''
-#include <stdio.h>
-
-struct book {
-    char  title[50];
-    float price;
-    int   pages;
-};
-
-int main(void) {
-    struct book b = {"C Programming", 299.0f, 400};
-    printf("%s  Rs %.0f  %d pages\\n", b.title, b.price, b.pages);
-    return 0;
-}
-''', run=True))
-s += QA('y', 'Store name, roll number and three subject marks of a student in a structure, compute the total and average and display all details.', [('steps', ['Define `struct student` with `name`, `roll` and `float m[3]` (an array inside a structure is allowed).', 'Read each mark in a loop, adding it to a running total.', 'Average = total / 3; print everything.'])],
-        code=CODE('''
-#include <stdio.h>
-
-struct student {
-    char  name[30];
-    int   roll;
-    float m[3];
-};
-
-int main(void) {
-    struct student s;
-    float tot = 0;
-    scanf("%29s %d", s.name, &s.roll);
-    for (int i = 0; i < 3; i++) {
-        scanf("%f", &s.m[i]);
-        tot += s.m[i];
-    }
-    printf("%s (%d)  total = %.1f  average = %.2f\\n", s.name, s.roll, tot, tot / 3);
-    return 0;
-}
-''', run=True, stdin='Asha 12 78 85 91\n', label='input: Asha 12 78 85 91'))
-s += QA('y', 'Why does `if (s1 == s2)` not compile for two structures, and how do you compare them?', [('steps', ['C defines no `==` for structure types (padding bytes may hold garbage, so a raw comparison would be unreliable).', 'Compare the members one by one: `s1.roll == s2.roll && strcmp(s1.name, s2.name) == 0 && s1.fees == s2.fees`.'])])
 
 # ================================================================= 2
 s += H1('2. Nested Structures')
@@ -144,22 +90,6 @@ int main(void) {
     return 0;
 }
 ''', run=True)
-s += CODE('''
-#include <stdio.h>
-
-struct point { float x, y; };
-struct triangle { struct point A, B, C; };
-
-int main(void) {
-    struct triangle T = {{0, 0}, {4, 0}, {0, 3}};
-    /* area = 1/2 |x1(y2-y3) + x2(y3-y1) + x3(y1-y2)| */
-    float area = 0.5f * (T.A.x * (T.B.y - T.C.y) + T.B.x * (T.C.y - T.A.y)
-                       + T.C.x * (T.A.y - T.B.y));
-    if (area < 0) area = -area;
-    printf("area = %.1f\\n", area);
-    return 0;
-}
-''', run=True, label='Nested structure: triangle made of three points')
 s += WARN('A structure <b>cannot contain itself</b> as a member (its size would be infinite). It <i>can</i> contain a <b>pointer to its own type</b> – `struct node { int data; struct node *next; };` – the basis of linked lists.')
 s += RECALL(['Nested struct = a struct used as a member of another struct.', 'Access with a chain of dots: `outer.inner.field`.', 'Declare inner structures before outer ones.', 'No recursive containment, but a self-referencing <i>pointer</i> is allowed.'])
 
@@ -187,30 +117,7 @@ int main(void) {
     return 0;
 }
 ''', run=True)
-s += CODE('''
-#include <stdio.h>
-
-struct student { char name[10]; float cgpa; };
-
-int main(void) {
-    struct student st[4] = {{"Asha", 8.2f}, {"Bala", 9.1f},
-                            {"Chitra", 7.4f}, {"Dev", 8.8f}};
-    struct student tmp;
-    int i, j;
-    for (i = 0; i < 3; i++)                /* bubble sort by cgpa, high to low */
-        for (j = 0; j < 3 - i; j++)
-            if (st[j].cgpa < st[j + 1].cgpa) {
-                tmp = st[j];                       /* whole records are swapped */
-                st[j] = st[j + 1];
-                st[j + 1] = tmp;
-            }
-    for (i = 0; i < 4; i++)
-        printf("%-8s %.1f\\n", st[i].name, st[i].cgpa);
-    return 0;
-}
-''', run=True, label='Sorting records – a whole struct can be swapped with =')
 s += RECALL(['`struct S arr[N]` stores N records contiguously.', 'Access: `arr[i].member` (index first, then dot).', '`arr[i].name[j]` = j-th character of the i-th record\'s string.', 'Initialise: `struct S a[2] = {{v1, v2}, {v3, v4}};`', 'Whole records can be copied/swapped with `=`.'])
-s += QA('y', 'Create an array of 3 employee structures (name, id, salary), read the data and print the employee with the highest salary.', [('steps', ['Declare `struct emp e[3]`.', 'Read each record in a loop: `scanf("%19s %d %f", e[i].name, &e[i].id, &e[i].sal);`.', 'Keep the index `mx` of the largest salary: start with 0 and update when a larger one is found.', 'Print `e[mx]`.']), 'The same logic runs on built-in data in the first program of this section.'])
 
 # ================================================================= 4
 s += H1('4. Structures and Functions')
@@ -257,8 +164,6 @@ int main(void) {
 s += WARN('<b>Operator precedence with pointers to structs:</b> `ptr->roll` and `(*ptr).roll` are identical, but `*ptr.roll` is an error (the dot binds tighter than `*`). `++ptr->roll` increments the <i>member</i> roll, not ptr. `(++ptr)->roll` moves ptr to the next struct first, then reads roll.')
 s += BUL(['Declare the struct <b>outside</b> `main()` so every function can see the type.', 'Prefer passing a pointer (`const struct S *p` when the function only reads) for large structures – it passes 8 bytes instead of copying everything.', 'A struct can also be returned by value (as `add` does); arrays inside it are copied too.'])
 s += RECALL(['Structs are passed by value – the function works on a copy.', 'To modify the original pass a pointer and use `->` inside.', '`ptr->member` ≡ `(*ptr).member`; never write `*ptr.member`.', 'Functions can return structs by value.', 'Declare the struct globally when several functions use it.'])
-s += QA('y', 'Write a function that adds two complex numbers represented by a struct and returns the result. Show the output for (4 + 5i) + (10 + 15i).', [('steps', ['Define `COMPLEX` with `float r, i` members.', 'In `add`, build a local `COMPLEX t`, set `t.r = a.r + b.r` and `t.i = a.i + b.i`.', 'Return `t` by value; in main store it in `z` and print.', 'Result: (4 + 10) + (5 + 15)i = <b>14 + 20i</b>.']), 'This function is part of the program above, which prints exactly 14.0 + 20.0i.'])
-s += QA('r', 'What is the difference between `p->x`, `(*p).x`, `*p.x` and `++p->x`?', [('lines', ['`p->x` and `(*p).x` – identical: member x of the struct p points to.', '`*p.x` – <b>error</b>: the dot binds first, so it tries `*(p.x)` and p is a pointer, not a struct.', '`++p->x` – increments the <i>member</i> x (it is `++(p->x)`), not the pointer.'])])
 
 # ================================================================= 5
 s += H1('5. Union')
@@ -293,30 +198,4 @@ int main(void) {
 ''', run=True)
 s += TABLE([['Parameter', 'Structure', 'Union'], ['Keyword', '`struct`', '`union`'], ['Size', 'Sum of all members (+ padding)', 'Size of the largest member (+ padding)'], ['Memory', 'Each member has its own storage', 'All members share the same storage'], ['Data overlap', 'None – members are independent', 'Full overlap – writing one corrupts the others'],
             ['Access', 'All members usable at the same time', 'Only the last written member is valid'], ['Use case', 'Store several fields together', 'Save memory when only one alternative is needed']], [1.4, 3, 3])
-s += CODE('''
-#include <stdio.h>
-
-typedef struct {
-    char name[20];
-    char htype;                          /* 'f' = text, 'c' = int cm, 'm' = float m */
-    union { char fps[8]; int cgs; float mks; } h;
-} PERSON;
-
-void show(const PERSON *p) {
-    printf("%s: ", p->name);
-    if (p->htype == 'f')      printf("%s\\n", p->h.fps);
-    else if (p->htype == 'c') printf("%d cm\\n", p->h.cgs);
-    else                      printf("%.2f m\\n", p->h.mks);
-}
-
-int main(void) {
-    PERSON a = {"Asha", 'c', {.cgs = 165}};
-    PERSON b = {"Ravi", 'm', {.mks = 1.78f}};
-    PERSON c = {"Omar", 'f', {.fps = "5'10"}};
-    show(&a); show(&b); show(&c);
-    return 0;
-}
-''', run=True, label='Union inside a struct with a type flag – the standard pattern')
 s += RECALL(['Union members share one memory block; size = largest member (+ padding).', 'Writing one member overwrites all others – only the last written one is valid.', 'Keep a "type flag" next to the union to know which member is valid.', 'Same `.` and `->` operators as a struct.'])
-s += QA('r', 'A system stores a height as feet-inches text (FPS), centimetres (int) or metres (float). Design the data type with a union inside a structure and explain the flag.', [('steps', ['Put the three representations in a `union` – they share 8 bytes instead of using 8 + 4 + 4 = 16.', 'Wrap it in a `struct` together with a `char htype` flag (\'f\', \'c\' or \'m\').', 'When storing, set the matching union member and the flag; when reading, test the flag first and read only that member.', 'Without the flag the program cannot know which member is valid.']), 'The `PERSON` program above does exactly this.'])
-s += QA('y', 'Give three differences between a structure and a union.', [('lines', ['<b>Memory:</b> struct members have separate storage; union members share one location.', '<b>Size:</b> struct = sum of members (+ padding); union = largest member (+ padding).', '<b>Validity:</b> all struct members are valid together; only the last written union member is valid.'])])

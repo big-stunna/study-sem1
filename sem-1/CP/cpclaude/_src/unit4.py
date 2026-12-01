@@ -14,27 +14,9 @@ ptr      2000     1380       int *ptr = &xyz;   (ptr holds xyz's address)
 
 *ptr  ->  go to address 1380  ->  50       so  *ptr == 50  and  ptr == &xyz
 ''', label='Memory picture (addresses are illustrative)')
-s += CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int x = 5, y = 20;
-    int *p = &x;                         /* p points to x                      */
-    printf("x = %d, *p = %d\\n", x, *p);
-    *p = 10;                             /* change x THROUGH the pointer       */
-    printf("x = %d\\n", x);
-    p = &y;                              /* a pointer can be re-pointed        */
-    *p += 1;
-    printf("y = %d\\n", y);
-    printf("pointer size = %zu bytes, int size = %zu bytes\\n", sizeof(p), sizeof(int));
-    printf("p == &y ? %s\\n", p == &y ? "yes" : "no");
-    return 0;
-}
-''', run=True)
 s += BUL(['A pointer\'s <b>type</b> tells the compiler how many bytes to read and how to interpret them when it is dereferenced (`int *` reads 4 bytes as an int, `char *` reads 1 byte).', 'All pointers on one machine have the same size (8 bytes on a 64-bit system) regardless of what they point to.', 'Print an address with `%p` (cast to `void *`): `printf("%p", (void *)&x);` – the value differs from run to run.', '<b>NULL pointer:</b> `int *p = NULL;` points nowhere. Dereferencing NULL crashes the program, so always test `if (p != NULL)` before using a pointer that might be unset.', '<b>void pointer:</b> `void *` can hold the address of any type but must be cast before it is dereferenced (`malloc` returns one).'])
 s += WARN('An <b>uninitialised pointer</b> holds garbage; `*p = 5;` then writes to a random address (undefined behaviour). Initialise every pointer – to a real address or to NULL. A <b>dangling pointer</b> points to memory that is no longer valid (a local variable of a finished function, or freed heap memory). Never use one.')
 s += RECALL(['`&` gives the address; `*` gives the value at an address.', '`int *p;` – p is a pointer to int; `p = &x;` links it to x; `*p = v;` modifies x.', 'Always initialise pointers; check for NULL before dereferencing.', 'Pointer size is fixed per machine (8 bytes on 64-bit); the pointed-to type decides how data is read.', 'Print addresses with `%p`.'])
-s += QA('g', 'What does the following print? `int x = 5, *p = &x; *p = 10; printf("%d", x);`', [('steps', ['`p` holds the address of x.', '`*p = 10;` writes 10 to the memory p points at – that is x.', 'So x becomes 10. Output: <b>10</b>.'])])
 
 # ================================================================= 7
 s += H1('7. Pointer Arithmetic')
@@ -99,7 +81,6 @@ int main(void) {
 }
 ''', run=True)
 s += RECALL(['Array name = constant pointer to the first element: `A ≡ &A[0]`, `A + i ≡ &A[i]`, `*(A + i) ≡ A[i]`.', '`p = A;` makes p walk the array; `A` itself cannot be changed.', '`int (*q)[N]` is a pointer to an array of N ints and advances a whole array per step.', '`sizeof(A)` = whole array; `sizeof(p)` = pointer size.'])
-s += QA('g', 'Given `int A[4] = {2, 3, 5, 7}; int *p = A;` find `p + 2`, `*(p + 2)` and `p[3]`.', [('lines', ['`p + 2` = the address of `A[2]` (base + 2 × 4 bytes)', '`*(p + 2)` = `A[2]` = <b>5</b>', '`p[3]` = `A[3]` = <b>7</b>'])])
 
 # ================================================================= 9
 s += H1('9. Pointer to Pointer (Double Pointer)')
@@ -136,19 +117,6 @@ int main(void) {
 ''', run=True)
 s += BUL(['<b>Uses:</b> letting a function change a <i>pointer</i> in its caller (e.g. allocate memory and hand it back), dynamic 2-D arrays, arrays of strings, and `char **argv` in `main(int argc, char **argv)`.', 'Each `*` in the declaration adds one level of indirection; each `*` in an expression removes one.'])
 s += RECALL(['`int **dptr` is a pointer to a pointer to int; `dptr = &ptr;`.', '`**dptr` reaches the original variable; `*dptr` is the inner pointer.', 'Main use: modifying a pointer from inside a called function.'])
-s += QA('r', 'Write a program that uses a double pointer to change the value of a variable from inside a function whose parameter is `int **`.', [('steps', ['The function takes `int **pp` – the address of a pointer.', '`*pp` is the pointer, so `**pp` is the int it points to; assign 99 to `**pp`.', 'In main, create `int x = 1; int *p = &x;` and call `set(&p);`.', 'x becomes 99.'])], code=CODE('''
-#include <stdio.h>
-
-void set(int **pp) { **pp = 99; }
-
-int main(void) {
-    int x = 1;
-    int *p = &x;
-    set(&p);
-    printf("%d\\n", x);
-    return 0;
-}
-''', run=True))
 
 # ================================================================= 10
 s += H1('10. Array of Pointers')
@@ -207,19 +175,6 @@ int main(void) {
 }
 ''', run=True)
 s += RECALL(['`int (*fp)(int, int)` – pointer to a function taking two ints and returning int.', '`fp = func;` and `fp = &func;` are both valid; call with `fp(args)` or `(*fp)(args)`.', 'The signature of the pointer must match the function exactly.', 'Uses: callbacks, runtime dispatch, generic algorithms (`qsort`).'])
-s += QA('y', 'Declare a function pointer for `int max(int, int)`, assign it and call through it.', [('steps', ['Declaration: `int (*fp)(int, int);` – fp points to a function taking two ints and returning int.', 'Assignment: `fp = max;` (or `fp = &max;`).', 'Call: `int result = fp(10, 20);` – or `(*fp)(10, 20)`.'])],
-        code=CODE('''
-#include <stdio.h>
-
-int max(int a, int b) { return a > b ? a : b; }
-
-int main(void) {
-    int (*fp)(int, int) = max;
-    int result = fp(10, 20);
-    printf("%d\\n", result);
-    return 0;
-}
-''', run=True))
 
 # ================================================================= 12
 s += H1('12. Passing Pointers to Functions and Returning Pointers')
@@ -252,33 +207,8 @@ int main(void) {
 }
 ''', run=True)
 s += WARN('<b>Never return a pointer to a local variable.</b> `int *f(void) { int x = 5; return &x; }` returns the address of memory that no longer exists once `f` returns (a dangling pointer). Return a pointer to a global/static variable, to something passed in (as `larger` does), or to heap memory from `malloc`.')
-s += QA('y', 'Write a function that swaps two integers using pointers and explain why passing by value does not work.', [('steps', ['Pass the addresses: `swap(&x, &y);` with parameters `int *a, int *b`.', 'Inside, use a temporary: `t = *a; *a = *b; *b = t;`.', 'With pass-by-value the function receives <i>copies</i>; swapping the copies has no effect on the caller\'s variables.']), 'The `swap` function in the program above demonstrates it (x = 5, y = 20 become 20 and 5).'])
 
 # ================================================================= 13
-s += H1('13. Dynamic Memory in Brief — malloc and free')
-s += [P('An array declared as `int a[100];` has a size fixed at compile time. `malloc` asks the operating system for a block of <b>heap</b> memory <i>at run time</i> and returns a pointer to it (full treatment – `calloc`, `realloc`, leaks – is in Unit 5).')]
-s += SYNTAX('<b>ptr = (type *) malloc(n * sizeof(type));</b> – returns `void *` (cast to the needed type), or NULL if there is not enough memory. <b>free(ptr);</b> releases the block.')
-s += CODE('''
-#include <stdio.h>
-#include <stdlib.h>
-
-int main(void) {
-    int n, i;
-    scanf("%d", &n);
-    int *A = (int *) malloc(n * sizeof(int));
-    if (A == NULL) {                               /* always check */
-        printf("No memory\\n");
-        return 1;
-    }
-    for (i = 0; i < n; i++) A[i] = i * i;
-    for (i = 0; i < n; i++) printf("%d ", A[i]);
-    printf("\\n");
-    free(A);                                       /* give it back; never free twice */
-    return 0;
-}
-''', run=True, stdin='5\n', label='input: 5')
-s += RECALL(['`malloc(n)` returns a `void *` to n bytes of heap memory (or NULL).', 'Always check the result for NULL; always `free` what you allocate, exactly once.', 'Heap memory stays allocated until freed or the program ends.'])
-s += QA('r', 'What is the difference between `int *p[3]`, `int (*p)[3]` and `int **p`?', [('lines', ['`int *p[3]` – an <b>array of 3 pointers</b> to int.', '`int (*p)[3]` – a <b>pointer to an array</b> of 3 ints (p + 1 moves 12 bytes).', '`int **p` – a <b>pointer to a pointer</b> to int.'])])
 
 ok = build(sys.argv[1] if len(sys.argv) > 1 else '/home/sleepy/STUDY:)/sem-1/CP/cpclaude/Unit4_Notes.pdf', 4, 'Recursion & Pointers', '', '8 hrs · 20% weightage · C language',
            'Recursion (factorial, Fibonacci, Ackermann …) · pointers · pointer to pointer · pointers and arrays · pointer to array · array of pointers · pointers to functions', '#0b6fa4', s)

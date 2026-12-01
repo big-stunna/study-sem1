@@ -10,19 +10,6 @@ s += BUL(['A <b>simple statement</b> is one instruction ending with a semicolon:
 s += [H2('8.2 The if statement')]
 s += SYNTAX('<b>if (condition) statement;</b>  or  <b>if (condition) { statement1; statement2; }</b> – the block runs only when the condition is non-zero (true).')
 s += WARN('A semicolon right after the condition – `if (a > 5);` – is an <b>empty statement</b>: the if has an empty body and the following statement(s) run <i>always</i>. Without braces only the <i>first</i> statement belongs to the if; indentation does not matter to the compiler.')
-s += CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int a = -4;
-    if (a > 0)
-        printf("positive\\n");
-    printf("a = %d  (this line always runs)\\n", a);   /* not part of the if */
-    if (a > 5);                                       /* bug: empty body    */
-        printf("printed even though a is not > 5\\n");
-    return 0;
-}
-''', run=True, warn_ok=True)
 s += [H2('8.3 if-else, if-else-if ladder and nested if')]
 s += SYNTAX('<b>if (cond) { ... } else { ... }</b> – exactly one of the two branches runs; <b>else</b> is optional. <b>Ladder:</b> if (c1) {...} else if (c2) {...} else if (c3) {...} else {...} – conditions are tested top to bottom and the <i>first</i> true one is executed; the rest are skipped.')
 s += BUL(['In a ladder, order matters: test the most specific / highest cut-off first.', 'In nested ifs, an `else` belongs to the <i>nearest</i> unmatched `if` (the "dangling else" rule) – use braces to be explicit.'])
@@ -107,19 +94,6 @@ int main(void) {
     return 0;
 }
 ''', run=True)
-s += CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int n;
-    do {                                   /* input validation */
-        printf("Enter 1-10: ");
-        scanf("%d", &n);
-    } while (n < 1 || n > 10);
-    printf("Valid: %d\\n", n);
-    return 0;
-}
-''', run=True, stdin='15\n0\n7\n', label='input: 15, 0, 7 – the first two are rejected')
 s += [H2('8.6 Nested loops and patterns')]
 s += [P('A loop inside another loop is a <b>nested loop</b>: the inner loop runs completely for every single iteration of the outer loop. The classic use is printing patterns and tables – the outer loop handles rows, the inner loop handles columns.')]
 s += CODE('''
@@ -173,130 +147,8 @@ int main(void) {
     return 0;
 }
 ''', run=True)
-s += CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int n, c;
-    long f = 1;
-    scanf("%d", &n);
-    if (n < 0) goto end;                 /* skip everything on negative input */
-    c = 1;
-loop:
-    f = f * c;
-    c++;
-    if (c <= n) goto loop;               /* a hand-made loop */
-    printf("Factorial of %d = %ld\\n", n, f);
-end:
-    return 0;
-}
-''', run=True, stdin='5\n', label='goto – factorial of 5 (input: 5)')
 s += RECALL(['if: block runs when true; if-else: one of two; ladder: first true condition wins.', 'switch: integer/char equality only; `break` stops fall-through; `default` is optional.', 'while: test first (0+ times); do-while: test after (1+ times); for: counted loop.', 'break leaves the innermost loop/switch; continue skips to the next iteration.', '`goto` jumps to a label – avoid it.', 'Never put `;` after `if (...)`, `for (...)` or `while (...)` by mistake.'])
-s += QA('g', 'Write a `for` loop that prints the even numbers from 2 to 20.', 'Start at 2 and step by 2.',
-        code=CODE('''
-#include <stdio.h>
 
-int main(void) {
-    for (int i = 2; i <= 20; i += 2)
-        printf("%d ", i);
-    printf("\\n");
-    return 0;
-}
-''', run=True))
-s += QA('y', 'Write a `do-while` loop that keeps asking "Enter a positive number" until the user enters one.', 'The body (prompt + read) must run at least once, which is exactly what do-while guarantees.',
-        code=CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int n;
-    do {
-        printf("Enter a positive number: ");
-        scanf("%d", &n);
-    } while (n <= 0);
-    printf("You entered %d\\n", n);
-    return 0;
-}
-''', run=True, stdin='-3\n0\n8\n', label='input: -3, 0, 8'))
-s += QA('y', 'Explain the difference between `break` and `continue` with a one-line example of each.', [('lines', ['<b>break</b> ends the whole loop: `if (x == 0) break;` stops reading at the first zero.', '<b>continue</b> abandons only the current pass and starts the next one: `if (x < 0) continue;` skips negative values but keeps looping.'])])
-s += QA('r', 'Write a program using nested loops that prints the 5 × 5 multiplication table in grid form.', 'The outer loop picks the row i, the inner loop the column j, and `%4d` gives each product a fixed width of 4 so the columns line up. (A run of exactly this program is shown in section 8.6.)')
-s += QA('r', 'Write a switch-based calculator for +, −, *, / that handles division by zero.', 'Read two integers and an operator character; switch on the character; in the `/` case test the divisor first. A working program (with a sample run) is shown in section 8.4. Remember the case labels are <i>characters</i> in single quotes: `case \'+\':`.')
-
-# ================================================================= 9
-s += H1('9. Mixed Practice — Trace the Output')
-s += [P('These questions combine operators, type conversion and control structures, in the style of exam "find the output" problems. Each program was compiled and run to get the real output; try to predict it before reading the answer.')]
-s += QA('y', 'Trace: `int x = 5, y, z; y = x++; z = ++x;` – what are x, y and z?', [('work', '''
-start:        x = 5
-y = x++;      y gets the old x (5), then x becomes 6      ->  x=6  y=5
-z = ++x;      x becomes 7 first, then z gets 7             ->  x=7  y=5  z=7
-'''), 'Output of the program below: <b>7 5 7</b> (x, y, z).'],
-        code=CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int x = 5, y, z;
-    y = x++;
-    z = ++x;
-    printf("%d %d %d\\n", x, y, z);
-    return 0;
-}
-''', run=True))
-s += QA('y', 'What does this loop print? `for (i = 1; i <= 10; i++) { if (i % 2 == 0) continue; if (i > 7) break; printf("%d ", i); }`', [('work', '''
- i   i%2==0 ?        i>7 ?        action
- 1   no               no          print 1
- 2   yes -> continue
- 3   no               no          print 3
- 4   yes -> continue
- 5   no               no          print 5
- 6   yes -> continue
- 7   no               no          print 7
- 8   yes -> continue
- 9   no               yes         break  (loop ends)
-'''), 'Output: <b>1 3 5 7</b>.'],
-        code=CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int i;
-    for (i = 1; i <= 10; i++) {
-        if (i % 2 == 0) continue;
-        if (i > 7) break;
-        printf("%d ", i);
-    }
-    printf("\\n");
-    return 0;
-}
-''', run=True))
-s += QA('r', 'Predict the output, including the effect of integer division and the missing `break`s.', [('steps', ['n = 2 matches `case 2`, which prints "two" and has <b>no break</b>.', 'Execution falls through into `case 3`, prints "three", and stops at its `break`.', '`7 / 2` is integer division = 3; `7 / 2.0` is real division = 3.5; `7 % 2` = 1.'])],
-        code=CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int n = 2;
-    switch (n) {
-        case 1: printf("one\\n");
-        case 2: printf("two\\n");
-        case 3: printf("three\\n"); break;
-        default: printf("other\\n");
-    }
-    printf("%d %.1f %d\\n", 7 / 2, 7 / 2.0, 7 % 2);
-    return 0;
-}
-''', run=True, warn_ok=True))
-s += QA('r', 'Write a full program that reads N and prints the sum of its digits (use `%` and `/`).', [('steps', ['Take the last digit with `n % 10` and add it to the sum.', 'Remove that digit with `n = n / 10`.', 'Repeat until n becomes 0.']), 'Trace for 4096: 6 + 9 + 0 + 4 = 19.'],
-        code=CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int n, sum = 0;
-    scanf("%d", &n);
-    while (n > 0) {
-        sum += n % 10;
-        n /= 10;
-    }
-    printf("Sum of digits = %d\\n", sum);
-    return 0;
-}
-''', run=True, stdin='4096\n', label='input: 4096'))
 ok = build(sys.argv[1] if len(sys.argv) > 1 else '/home/sleepy/STUDY:)/sem-1/CP/cpclaude/Unit2_Notes.pdf', 2, 'Features of C & Control Structures',
            '', '8 hrs · 20% weightage · C language',
            'Structure of a C program · compilation · constants, variables, data types · operators and expressions · type conversion · precedence and associativity · I/O functions · control structures (if, switch, loops, break/continue, goto)',

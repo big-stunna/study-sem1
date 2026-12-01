@@ -50,19 +50,6 @@ int main(void) {
 }
 ''', run=True)
 s += NOTE('The base case `n == 0` is mathematically correct (0! = 1). Using `n == 1` also works for n ≥ 1 but fails for n = 0. `fact(n)` creates exactly <b>n + 1</b> stack frames. The iterative equivalent is a simple loop with O(1) extra space.')
-s += CODE('''
-#include <stdio.h>
-
-long fact_tail(int n, long acc) {         /* tail-recursive: accumulator argument */
-    if (n == 0) return acc;
-    return fact_tail(n - 1, acc * n);     /* nothing left to do after the call    */
-}
-
-int main(void) {
-    printf("%ld\\n", fact_tail(5, 1));
-    return 0;
-}
-''', run=True, label='Tail-recursive version')
 s += RECALL(['fact(n) = n × fact(n − 1); base case fact(0) = 1.', 'Each pending call waits on the stack until the base case returns.', 'fact(n) uses n + 1 frames; the iterative version needs only a loop.', 'Tail recursion passes the running result as an accumulator argument.'])
 
 # ================================================================= 3
@@ -82,46 +69,7 @@ fib(4)
 
 fib(2) = 1 + 0 = 1,  fib(3) = fib(2) + fib(1) = 2,  fib(4) = 2 + 1 = 3
 ''', label='Call tree for fib(4) – note fib(2) is computed twice')
-s += CODE('''
-#include <stdio.h>
-
-int calls = 0;
-
-int fib(int n) {
-    calls++;
-    if (n < 2) return n;                 /* two base cases: fib(0)=0, fib(1)=1 */
-    return fib(n - 1) + fib(n - 2);
-}
-
-int main(void) {
-    for (int i = 0; i < 8; i++)
-        printf("%d ", fib(i));
-    printf("\\n");
-    calls = 0;
-    fib(5);
-    printf("fib(5) needed %d calls\\n", calls);
-    calls = 0;
-    fib(20);
-    printf("fib(20) needed %d calls\\n", calls);
-    return 0;
-}
-''', run=True)
 s += WARN('Tree recursion recomputes the same sub-problems: fib(2) is evaluated 3 times inside fib(5). The number of calls grows about 1.6<super>n</super> (exponential – O(2<super>n</super>)), while the stack depth is only O(n). An iterative loop does it in O(n) time and O(1) space; memoisation (storing computed values) also makes the recursive version O(n).')
-s += CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int a = 0, b = 1, next, i, n = 10;
-    for (i = 0; i < n; i++) {            /* iterative Fibonacci - O(n) */
-        printf("%d ", a);
-        next = a + b;
-        a = b;
-        b = next;
-    }
-    printf("\\n");
-    return 0;
-}
-''', run=True, label='Iterative Fibonacci')
 s += RECALL(['Two base cases: fib(0) = 0, fib(1) = 1.', 'Tree recursion recomputes sub-problems → exponential time O(2ⁿ), stack depth O(n).', 'Iterative version: O(n) time, O(1) space.', 'Memoisation brings the recursive version down to O(n).'])
 
 # ================================================================= 4
@@ -192,9 +140,6 @@ int main(void) {
     return 0;
 }
 ''', run=True)
-s += CODE('''
-gcd(48,18) -> gcd(18,12) -> gcd(12,6) -> gcd(6,0) = 6      (each step: gcd(n, m mod n))
-''', label='Trace of the Euclidean algorithm')
 s += [H2('5.1 Tower of Hanoi')]
 s += [P('Move n disks from the left peg to the right peg using the centre peg, one disk at a time, never placing a larger disk on a smaller one. <b>Recursive idea:</b> (1) move the top n − 1 disks left → centre; (2) move the biggest disk left → right; (3) move the n − 1 disks centre → right. The minimum number of moves is <b>2<super>n</super> − 1</b>.')]
 s += CODE('''
@@ -216,28 +161,3 @@ s += [H2('5.2 Recursion vs iteration')]
 s += TABLE([['Aspect', 'Recursion', 'Iteration'], ['Termination', 'Base case reached', 'Loop condition becomes false'], ['State storage', 'Call stack (implicit)', 'Loop variables (explicit)'], ['Readability', 'Very clear for divide-and-conquer and tree problems', 'Clear for simple sequential steps'],
             ['Overhead', 'A function call (and frame) per step', 'Minimal'], ['Memory', 'O(depth) stack space', 'O(1) usually'], ['Risk', 'No base case / wrong reduction → stack overflow', 'Wrong condition → infinite loop'], ['Prefer for', 'Tree/graph traversal, divide and conquer, Hanoi', 'Simple counting, summing']], [1.5, 3.2, 2.8])
 s += RECALL(['Always: base case + a recursive call that moves toward it.', 'Recursion is natural for self-similar problems; loops are cheaper for simple repetition.', 'GCD: gcd(m, n) = gcd(n, m % n), base gcd(m, 0) = m.', 'Hanoi needs 2ⁿ − 1 moves.', 'Ackermann grows faster than any primitive recursive function.'])
-s += QA('g', 'Write a recursive function `power(base, exp)` that returns base^exp.', [('steps', ['Base case: power(x, 0) = 1.', 'Recursive case: power(x, n) = x × power(x, n − 1).', 'Each call reduces the exponent by 1, so the base case is always reached.']), 'Trace for power(2, 3):', ('work', '''
-power(2,3) = 2 * power(2,2)
-           = 2 * (2 * power(2,1))
-           = 2 * (2 * (2 * power(2,0)))
-           = 2 * 2 * 2 * 1
-           = 8
-''')], code=CODE('''
-int power(int b, int e) {
-    if (e == 0) return 1;
-    return b * power(b, e - 1);
-}
-'''))
-s += QA('y', 'Trace the call tree for `fib(5)` and count how many times `fib(2)` is called and how many calls are made in all.', [('steps', ['fib(5) calls fib(4) and fib(3).', 'fib(4) calls fib(3) and fib(2); fib(3) calls fib(2) and fib(1).', 'In total fib(3) is evaluated 2 times and <b>fib(2) is evaluated 3 times</b>.', 'Counting every call (the program in section 3 confirms it): <b>15 calls</b>.'])])
-s += QA('r', 'Write a recursive function that checks whether a string is a palindrome, handling the base cases carefully.', [('steps', ['Compare the first and last characters (indices l and r).', 'Base case 1: if `l >= r` the string is empty or one character in the middle – it is a palindrome, return 1.', 'Base case 2: if `s[l] != s[r]` – return 0 immediately.', 'Recursive case: check the inside part, `is_palin(s, l + 1, r - 1)`.', 'Call as `is_palin(str, 0, strlen(str) - 1)`.']), 'The function `is_palin` and its test run are shown in section 5.'])
-s += QA('y', 'What happens if the base case is missing from a recursive function?', [('steps', ['Each call makes another call and none ever returns.', 'Every call adds a stack frame, so the stack keeps growing.', 'Eventually the stack is exhausted: a <b>stack overflow</b> / segmentation fault.'])])
-s += QA('r', 'Evaluate A(2, 1) using the Ackermann definition, showing every step.', [('work', '''
-A(2,1) = A(1, A(2,0))
-A(2,0) = A(1, 1)
-A(1,1) = A(0, A(1,0))
-A(1,0) = A(0, 1) = 2
-A(1,1) = A(0, 2) = 3
-A(2,0) = A(1,1) = 3
-A(2,1) = A(1, 3) = A(0, A(1,2)) = A(0, 4) = 5
-        [A(1,2) = A(0, A(1,1)) = A(0, 3) = 4]
-'''), 'Answer: A(2,1) = <b>5</b>. (Shortcut: A(2, n) = 2n + 3.)'])

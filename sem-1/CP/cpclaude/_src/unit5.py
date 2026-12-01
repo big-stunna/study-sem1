@@ -59,36 +59,8 @@ int main(void) {
 }
 ''', run=True)
 s += TABLE([['Basis', 'malloc()', 'calloc()'], ['Arguments', '1 (total bytes)', '2 (count, element size)'], ['Initialisation', 'No – contains garbage', 'Yes – all bytes zero'], ['Speed', 'Slightly faster', 'Slightly slower (zeroes the block)'], ['Syntax', '`malloc(n * sizeof(T))`', '`calloc(n, sizeof(T))`']], [1.5, 3, 3])
-s += [H2('6.4 Dynamic array of structures')]
-s += CODE('''
-#include <stdio.h>
-#include <stdlib.h>
-
-struct student { int roll; float cgpa; };
-
-int main(void) {
-    int n = 3, i;
-    struct student *st = (struct student *) malloc(n * sizeof(struct student));
-    if (st == NULL) return 1;
-    for (i = 0; i < n; i++) {               /* st[i] works like an array element */
-        st[i].roll = 100 + i;
-        st[i].cgpa = 7.5f + i * 0.5f;
-    }
-    for (i = 0; i < n; i++)
-        printf("%d %.1f\\n", st[i].roll, st[i].cgpa);
-    free(st);
-    return 0;
-}
-''', run=True)
 s += TABLE([['Memory error', 'What happens', 'Prevention'], ['<b>Memory leak</b>', 'Allocated block is never freed; the program slowly eats memory', 'Pair every `malloc` with one `free`'], ['<b>Dangling pointer</b>', 'Using a pointer after `free(ptr)`', 'Set `ptr = NULL` after free'], ['<b>Double free</b>', '`free(ptr)` called twice – undefined behaviour', 'Free once; NULL the pointer'], ['<b>Buffer overflow</b>', 'Writing beyond the n elements allocated', 'Respect the size: valid indices 0 … n−1'], ['<b>Unchecked NULL</b>', 'Using the result of a failed `malloc`', '`if (p == NULL) …` right after allocating']], [1.6, 3.4, 2.5])
 s += RECALL(['Stack = fixed size at compile time; heap = sized at run time through `malloc`/`calloc`/`realloc`.', '`malloc(n*sizeof(T))` – 1 argument, uninitialised; `calloc(n, sizeof(T))` – 2 arguments, zeroed.', 'Both return `void *` and NULL on failure – always check.', '`free(p)` once; then set `p = NULL`.', '`realloc` may move the block and can fail without freeing the old one.'])
-s += QA('g', 'Allocate an integer array of size n (read from the user) with `malloc`, fill it with squares (arr[i] = i × i), print it and free the memory.', [('steps', ['Read n, then `arr = (int *) malloc(n * sizeof(int));`.', 'If `arr == NULL` report the failure and stop.', 'Fill with a loop `arr[i] = i * i;` and print it.', '`free(arr);` at the end.']), 'The first program of this chapter is exactly this solution (for n = 6 it prints 0 1 4 9 16 25).'])
-s += QA('y', 'Compare `calloc` and `malloc` with a snippet that allocates 5 ints with each and explain the difference.', [('steps', ['`calloc(5, sizeof(int))` returns 5 ints whose bytes are all zero.', '`malloc(5 * sizeof(int))` returns 5 ints with <b>indeterminate</b> (garbage) contents.', 'Reading the malloc\'d values before writing them gives unpredictable output; the calloc\'d values are always 0.']), 'The calloc line of the realloc program above prints 0 0 0 0 0.'],
-        code=CODE('''
-int *a = (int *) calloc(5, sizeof(int));      /* a[0..4] are all 0       */
-int *b = (int *) malloc(5 * sizeof(int));     /* b[0..4] are unpredictable */
-'''))
-s += QA('r', 'Why must `realloc`\'s result be stored in a temporary pointer first?', [('steps', ['If `realloc` fails it returns NULL but leaves the original block allocated.', 'Writing `a = realloc(a, n)` would overwrite `a` with NULL and lose the only pointer to the old block – a memory leak.', 'So: `tmp = realloc(a, n); if (tmp == NULL) { /* handle error, a still valid */ } else a = tmp;`.'])])
 
 # ================================================================= 7
 s += H1('7. File Management')
@@ -122,32 +94,6 @@ int main(void) {
     return 0;
 }
 ''', run=True, label='Write a text file, then read it back line by line')
-s += CODE('''
-#include <stdio.h>
-
-int main(void) {
-    FILE *in, *out;
-    int c;                                      /* int, NOT char - EOF is -1 */
-
-    out = fopen("source.txt", "w");             /* create a sample source file */
-    if (out == NULL) return 1;
-    fputs("Copy me, character by character.\\n", out);
-    fclose(out);
-
-    in  = fopen("source.txt", "r");
-    out = fopen("copy.txt", "w");
-    if (in == NULL || out == NULL) { printf("file error\\n"); return 1; }
-    while ((c = fgetc(in)) != EOF)              /* copy until end of file */
-        fputc(c, out);
-    fclose(in);
-    fclose(out);
-
-    in = fopen("copy.txt", "r");
-    while ((c = fgetc(in)) != EOF) putchar(c);
-    fclose(in);
-    return 0;
-}
-''', run=True, label='Copy a file with fgetc / fputc')
 s += NOTE('`fgetc` returns an <b>int</b>, so the variable that stores it must be an `int`. If you store it in a `char`, the value 255 (a real character on some systems) is confused with EOF (−1), and on platforms where `char` is unsigned the loop never ends.')
 s += [H2('7.3 Detecting the end of a file')]
 s += CODE('''
@@ -227,54 +173,6 @@ int main(void) {
 }
 ''', run=True)
 s += RECALL(['`FILE *fp = fopen(name, mode);` – always check `fp != NULL`; always `fclose(fp)`.', '"r" read, "w" write (truncates!), "a" append; "+" allows both; "b" = binary.', '`fgetc`/`fputc` – character; `fgets`/`fputs` – line/string; `fscanf`/`fprintf` – formatted; `fread`/`fwrite` – blocks.', 'Test the <i>return value</i> (EOF / NULL / count) to find the end – never `while (!feof(fp))`.', '`fseek` + `ftell` + `rewind` give random access.'])
-s += QA('g', 'Write a program that creates `data.txt`, writes the integers 1 to 5 one per line with `fprintf`, closes it, reopens it for reading and prints the numbers.', [('steps', ['`fopen("data.txt", "w")` and check for NULL.', 'Loop `fprintf(fp, "%d\\n", i)` for i = 1…5; `fclose(fp)`.', '`fopen("data.txt", "r")`; loop `while (fscanf(fp, "%d", &x) == 1)` and print x.', '`fclose(fp)`.'])],
-        code=CODE('''
-#include <stdio.h>
-
-int main(void) {
-    FILE *fp;
-    int i, x;
-    fp = fopen("data.txt", "w");
-    if (fp == NULL) return 1;
-    for (i = 1; i <= 5; i++)
-        fprintf(fp, "%d\\n", i);
-    fclose(fp);
-    fp = fopen("data.txt", "r");
-    if (fp == NULL) return 1;
-    while (fscanf(fp, "%d", &x) == 1)
-        printf("%d\\n", x);
-    fclose(fp);
-    return 0;
-}
-''', run=True))
-s += QA('r', 'Write a program that counts the lines and words in a text file, reading with `fgetc`.', [('steps', ['Read characters until EOF (store them in an `int`).', 'Every `\\n` is one more line.', 'Track whether we are inside a word: a space, tab or newline sets `inWord = 0`; the first non-space character after that starts a new word, so count it and set `inWord = 1`.', 'Print the two counters.'])],
-        code=CODE('''
-#include <stdio.h>
-
-int main(void) {
-    FILE *fp = fopen("essay.txt", "w");                 /* create a sample file */
-    if (fp == NULL) return 1;
-    fputs("The quick brown fox\\njumps over\\nthe lazy dog\\n", fp);
-    fclose(fp);
-
-    fp = fopen("essay.txt", "r");
-    if (fp == NULL) { printf("Error\\n"); return 1; }
-    int c, lines = 0, words = 0, inWord = 0;
-    while ((c = fgetc(fp)) != EOF) {
-        if (c == '\\n') lines++;
-        if (c == ' ' || c == '\\n' || c == '\\t')
-            inWord = 0;
-        else if (!inWord) {
-            words++;
-            inWord = 1;
-        }
-    }
-    fclose(fp);
-    printf("Lines: %d  Words: %d\\n", lines, words);
-    return 0;
-}
-''', run=True))
-s += QA('y', 'What is the difference between opening a file with "w" and with "a"?', [('lines', ['<b>"w"</b> – creates the file, or <b>truncates an existing file to zero length</b>, destroying its old content.', '<b>"a"</b> – creates the file if missing, otherwise keeps the content and writes <b>after</b> it (at the end).'])])
 
 ok = build(sys.argv[1] if len(sys.argv) > 1 else '/home/sleepy/STUDY:)/sem-1/CP/cpclaude/Unit5_Notes.pdf', 5, 'Structures, Memory & Files', '', '10 hrs · 20% weightage · C language',
            'Structures · nested structures · array of structures · structures with functions · unions · dynamic memory allocation (malloc, calloc) · file management and its functions', '#c2255c', s)

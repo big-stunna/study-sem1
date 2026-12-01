@@ -55,26 +55,6 @@ void print_div7(int n) {                 /* void: returns nothing */
     else            printf("%d is NOT divisible by 7\\n", n);
 }
 ''', run=True)
-s += [H3('Functions calling functions – nCr')]
-s += CODE('''
-#include <stdio.h>
-
-int fact(int n);
-int ncr(int n, int r);
-
-int main(void) {
-    printf("C(5,2) = %d\\n", ncr(5, 2));
-    return 0;
-}
-
-int ncr(int n, int r) { return fact(n) / fact(r) / fact(n - r); }
-
-int fact(int n) {
-    int i, t = 1;
-    for (i = 1; i <= n; i++) t *= i;
-    return t;
-}
-''', run=True, label='main → ncr → fact (nested calls)')
 s += RECALL(['Prototype = declaration, placed before the first call; definition = header + body.', '`return` sends a value back and terminates the function; `void` functions need no value.', 'Parameters and local variables exist only inside the function.', 'A function can return only one value.', 'Execution always starts at `main()`.'])
 
 # ================================================================= 5
@@ -129,59 +109,6 @@ int main(void) {
 }
 ''', run=True)
 s += RECALL(['By value: function gets a copy, the original is unchanged.', 'By reference: pass `&var`, dereference with `*` inside the function.', 'Arrays are effectively passed by reference (the base address is passed).', 'Always pass the array size as a separate parameter.', 'Use call by reference for swap, in-place modification and multiple results.'])
-s += QA('g', 'Write a function `isPrime(int n)` that returns 1 if n is prime and 0 otherwise.', [('steps', ['Numbers below 2 are not prime – return 0.', 'Test divisors i = 2, 3, … while i × i ≤ n (a factor larger than √n would pair with one smaller than √n).', 'If any i divides n exactly, return 0; if none do, return 1.'])],
-        code=CODE('''
-#include <stdio.h>
-
-int isPrime(int n) {
-    if (n < 2) return 0;
-    for (int i = 2; i * i <= n; i++)
-        if (n % i == 0) return 0;
-    return 1;
-}
-
-int main(void) {
-    for (int n = 1; n <= 20; n++)
-        if (isPrime(n)) printf("%d ", n);
-    printf("\\n");
-    return 0;
-}
-''', run=True))
-s += QA('y', 'Write a function that swaps two integers using call by reference and show that the originals change in `main()`.', [('steps', ['The parameters are pointers: `int *a, int *b`.', 'Save `*a` in a temporary, copy `*b` into `*a`, then copy the temporary into `*b`.', 'In main, pass the addresses: `swap(&x, &y);`.'])],
-        code=CODE('''
-#include <stdio.h>
-
-void swap(int *a, int *b) {
-    int t = *a;
-    *a = *b;
-    *b = t;
-}
-
-int main(void) {
-    int x = 10, y = 20;
-    swap(&x, &y);
-    printf("x = %d, y = %d\\n", x, y);
-    return 0;
-}
-''', run=True))
-s += QA('y', 'Why does `void swap(int a, int b)` fail to swap the caller\'s variables?', [('steps', ['Arguments are passed by value, so a and b are <i>copies</i> of the caller\'s variables.', 'The function swaps the copies; they are destroyed when it returns.', 'The caller\'s variables were never touched. Use pointers to change them.'])])
-s += QA('r', 'Write a function to compute nCr = n! / (r! (n−r)!) using a recursive factorial, and use it in `main()` to compute C(5,2).', [('work', '''
-C(5,2) = 5! / (2! x 3!)
-       = 120 / (2 x 6)
-       = 120 / 12
-       = 10
-'''), 'The program below confirms the value.'],
-        code=CODE('''
-#include <stdio.h>
-
-int fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }
-int ncr(int n, int r) { return fact(n) / (fact(r) * fact(n - r)); }
-
-int main(void) {
-    printf("C(5,2) = %d\\n", ncr(5, 2));
-    return 0;
-}
-''', run=True))
 
 # ================================================================= 6
 s += H1('6. Macros and the Pre-Processor')
@@ -223,31 +150,11 @@ int main(void) {
 s += WARN('Macros are <b>not functions</b>: no type checking, no call, and an argument with a side effect (`SQR(i++)`) is evaluated more than once. Prefer a real function when the logic is more than a short expression.')
 s += [H2('6.3 Conditional compilation')]
 s += [P('`#ifdef NAME … #endif` keeps the enclosed code only if the macro is defined – handy for debug output. `#ifndef` is the opposite and is used as an <b>include guard</b> in headers so a header is not processed twice.')]
-s += CODE('''
-/* mylib.h */
-#ifndef MYLIB_H
-#define MYLIB_H
-int add(int a, int b);
-#endif
-
-/* in a .c file */
-#define DEBUG
-#ifdef DEBUG
-    printf("x = %d\\n", x);          /* compiled only when DEBUG is defined */
-#endif
-''', label='Include guard and a debug switch')
 s += TABLE([['Basis', 'Macro', 'Function'], ['Processed by', 'Pre-processor (text substitution)', 'Compiler (real code)'], ['Type checking', 'None', 'Yes'], ['Speed', 'No call overhead (inline text)', 'Call and return overhead'], ['Code size', 'Grows with every use', 'One copy in memory'],
             ['Side effects', 'Argument may be evaluated several times', 'Argument evaluated exactly once'], ['Recursion', 'Not possible', 'Possible'], ['Best for', 'Constants, tiny speed-critical expressions', 'Anything with logic, loops or recursion']], [1.5, 3, 3])
 s += RECALL(['The pre-processor runs before compilation; directives start with `#` and have no semicolon.', '`#define PI 3.14` – textual substitution, no memory, no type.', 'Function-like macros need parentheses: `#define SQR(x) ((x)*(x))`.', '`#ifdef` / `#ifndef` give conditional compilation and include guards.', 'Macros are fast but have no type safety and can repeat side effects.'])
-s += QA('g', 'What does `#define SQR(x) x*x` give for `SQR(2+3)`? How do you fix it?', [('steps', ['The text is substituted: `SQR(2+3)` becomes `2+3*2+3`.', '`*` binds tighter than `+`: 2 + (3×2) + 3 = 2 + 6 + 3 = <b>11</b>, not 25.', 'Fix: `#define SQR(x) ((x)*(x))` → `((2+3)*(2+3))` = <b>25</b>.'])])
-s += QA('y', 'Write a macro `MAX3(a,b,c)` that returns the largest of three numbers.', [('steps', ['First define a two-argument macro: `#define MAX(a,b) ((a)>(b)?(a):(b))`.', 'Then build on it: `#define MAX3(a,b,c) MAX(MAX(a,b),c)`.', 'Trace `MAX3(3,7,5)`: MAX(3,7) = 7, then MAX(7,5) = <b>7</b>.'])])
-s += QA('r', 'Explain the difference between a macro and a function and when you would prefer each.', [('lines', ['<b>Macro:</b> textual substitution by the pre-processor; no type checking; no call overhead; code is repeated at every use.', '<b>Function:</b> compiled code with type checking and a stack frame; single copy in memory; evaluates arguments once; can be recursive.', '<b>Prefer a macro</b> for constants and very short, speed-critical expressions (SQR, MAX).', '<b>Prefer a function</b> for complex logic, recursion and whenever type safety matters.'])])
 
 # ================================================================= 7
-s += H1('7. Quick Reference — Syntax Cheat Sheet')
-s += TABLE([['Construct', 'Syntax / example'], ['1-D array', '`int a[10];`   `int a[] = {1,2,3};`   access `a[i]`'], ['2-D array', '`int m[3][4];`   `int m[2][3] = {{1,2,3},{4,5,6}};`   access `m[i][j]`'], ['String declare', '`char s[20];`   `char s[] = "Hello";`'], ['String input', '`scanf("%s", s);`   `fgets(s, sizeof s, stdin);`'],
-            ['String output', '`printf("%s", s);`   `puts(s);`'], ['Library', '`strlen(s)`  `strcpy(d,s)`  `strcat(d,s)`  `strcmp(a,b)`  (0 = equal)'], ['Prototype', '`return_type fname(type1, type2);`'], ['Definition', '`int add(int a, int b) { return a + b; }`'], ['Call', '`int s = add(3, 4);`'],
-            ['By value', '`void f(int x) { x = 0; }`  – caller unchanged'], ['By reference', '`void f(int *x) { *x = 0; }`  call `f(&v)` – caller changed'], ['Constant macro', '`#define PI 3.14159`'], ['Function macro', '`#define SQR(x) ((x)*(x))`'], ['Conditional', '`#ifdef DEBUG ... #endif`']], [1.6, 5.9])
 
 ok = build(sys.argv[1] if len(sys.argv) > 1 else '/home/sleepy/STUDY:)/sem-1/CP/cpclaude/Unit3_Notes.pdf', 3, 'Arrays, Strings & Functions', '', '8 hrs · 25% weightage · C language',
            'Arrays (1-D, 2-D) · strings and string functions · user-defined functions · prototypes · parameter passing · macros and the pre-processor', '#1b7a43', s)

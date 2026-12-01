@@ -32,26 +32,6 @@ s += FORMULA('Address of A[k] = Base_Address(A) + w × (k − lower_bound)    (l
 s += NOTE('<b>Worked example.</b> `int marks[] = {99,67,78,56,88,90,34,85};` with Base = 1000 and w = 2 bytes (16-bit int). Address of marks[4] = 1000 + 2 × (4 − 0) = <b>1008</b>. On a modern machine int is 4 bytes, so marks[4] would be at 1000 + 4×4 = 1016.', 'EXAMPLE')
 s += [H2('1.3 Common array operations')]
 s += BUL(['<b>Traversal</b> – visit every element once with a `for` loop.', '<b>Sum / average / min / max</b> – keep a running value and update it while traversing.', '<b>Searching</b> – linear search compares each element with the key.', '<b>Reversing</b> – loop from `size − 1` down to 0, or swap `a[i]` with `a[n−1−i]` for half the array.', '<b>Copying</b> – `b[i] = a[i]` inside a loop.'])
-s += CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int a[6] = {14, 7, 29, 3, 18, 25};
-    int i, min = a[0], max = a[0], sum = 0, key = 18, pos = -1;
-    for (i = 0; i < 6; i++) {
-        if (a[i] < min) min = a[i];
-        if (a[i] > max) max = a[i];
-        sum += a[i];
-        if (a[i] == key && pos == -1) pos = i;     /* linear search */
-    }
-    printf("min=%d max=%d sum=%d avg=%.2f\\n", min, max, sum, (float)sum / 6);
-    printf("%d found at index %d\\n", key, pos);
-    for (i = 5; i >= 0; i--)                       /* reverse print */
-        printf("%d ", a[i]);
-    printf("\\n");
-    return 0;
-}
-''', run=True, label='Min, max, sum, average, search and reverse in one pass')
 s += [H2('1.4 Two-dimensional arrays')]
 s += [P('A 2-D array has two subscripts – <b>row</b> and <b>column</b> – and models a matrix or table. C stores it in <b>row-major order</b>: all columns of row 0 first, then row 1, and so on, so `int m[2][3]` occupies 6 consecutive ints in the order m[0][0], m[0][1], m[0][2], m[1][0], m[1][1], m[1][2].')]
 s += SYNTAX('<b>data_type name[rows][cols];</b>   e.g. `int var[3][4];`   `float matrix[20][25];`')
@@ -84,50 +64,7 @@ int main(void) {
     return 0;
 }
 ''', run=True, label='Transpose of a 2 x 3 matrix')
-s += CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int a[2][2] = {{1, 2}, {3, 4}};
-    int b[2][2] = {{5, 6}, {7, 8}};
-    int c[2][2] = {{0, 0}, {0, 0}};
-    int i, j, k;
-    for (i = 0; i < 2; i++)
-        for (j = 0; j < 2; j++)
-            for (k = 0; k < 2; k++)
-                c[i][j] += a[i][k] * b[k][j];      /* row of a  x  column of b */
-    for (i = 0; i < 2; i++) {
-        for (j = 0; j < 2; j++)
-            printf("%4d", c[i][j]);
-        printf("\\n");
-    }
-    return 0;
-}
-''', run=True, label='Matrix multiplication (c = a x b)')
 s += RECALL(['Array = same-type elements in contiguous memory; index starts at 0; last index = size − 1.', '`int a[] = {1,2,3};` – the compiler fixes the size; unfilled elements of a partial initialiser are 0.', 'No bounds checking in C; `arr2 = arr1` is illegal – copy in a loop.', 'Address of a[k] = Base + w × (k − lower_bound).', '2-D arrays are stored row-major; the column size must always be specified.', 'Address of A[i][j] = Base + w × (i × COLS + j).'])
-s += QA('g', 'Write a C program to read 5 integers into an array and print them in reverse order.', [('steps', ['Declare `int a[5]`.', 'Read the values with a loop from index 0 to 4.', 'Print them with a loop from index 4 down to 0.'])],
-        code=CODE('''
-#include <stdio.h>
-
-int main(void) {
-    int a[5], i;
-    for (i = 0; i < 5; i++)
-        scanf("%d", &a[i]);
-    for (i = 4; i >= 0; i--)
-        printf("%d ", a[i]);
-    printf("\\n");
-    return 0;
-}
-''', run=True, stdin='10 20 30 40 50\n', label='input: 10 20 30 40 50'))
-s += QA('y', 'Given `int marks[] = {99,67,78,56,88,90,34,85};` with base address 1000 and int = 2 bytes, find the address of `marks[6]`.', [('work', '''
-Address of A[k] = Base + w x (k - lower_bound)
-Address of marks[6] = 1000 + 2 x (6 - 0)
-                    = 1000 + 12
-                    = 1012
-'''), 'Answer: <b>1012</b>.'])
-s += QA('r', 'Write a C program to multiply two 2×2 matrices a = {{1,2},{3,4}} and b = {{5,6},{7,8}} and print the result.',
-        [('steps', ['Each element c[i][j] is the sum over k of a[i][k] × b[k][j] (row of a times column of b).', 'This needs three nested loops (i, j, k) and c must start at 0.', 'Hand check: c[0][0] = 1×5 + 2×7 = 19; c[0][1] = 1×6 + 2×8 = 22; c[1][0] = 3×5 + 4×7 = 43; c[1][1] = 3×6 + 4×8 = 50.']), 'The program in section 1.4 prints exactly [[19, 22], [43, 50]].'])
-s += QA('y', 'Why does `int a[5]; a[5] = 10;` compile but is still a bug?', [('lines', ['The valid indices of `a` are 0 to 4.', '`a[5]` is one element past the end; the compiler does not check array bounds.', 'The write overwrites whatever memory follows the array (another variable, or the return address) – <b>undefined behaviour</b>.'])])
 
 # ================================================================= 2
 s += H1('2. Strings — Concept and Storage')
@@ -220,66 +157,4 @@ int main(void) {
     return 0;
 }
 ''', run=True)
-s += CODE('''
-#include <stdio.h>
-#include <string.h>
-
-int main(void) {
-    char str[100], rev[100];
-    int n, i, vowels = 0;
-    scanf("%99s", str);
-    n = strlen(str);
-    for (i = 0; i < n; i++) {
-        rev[i] = str[n - 1 - i];                 /* reverse into rev */
-        char c = str[i] | 32;                    /* lower-case trick */
-        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') vowels++;
-    }
-    rev[n] = '\\0';                               /* never forget the terminator */
-    printf("reversed = %s, vowels = %d\\n", rev, vowels);
-    printf("%s\\n", strcmp(str, rev) == 0 ? "Palindrome" : "Not a palindrome");
-    return 0;
-}
-''', run=True, stdin='madam\n', label='Reverse, palindrome check and vowel count (input: madam)')
 s += RECALL(['String = char array ending with `\\0`; `char s[] = "Hi"` uses 3 bytes.', '`scanf("%s")` stops at whitespace; use `fgets` for a full line; never use `gets`.', 'Include `<string.h>` for strlen, strcpy, strcat, strcmp, strchr, strstr.', '`strcmp` returns 0 for equal strings – never compare strings with `==`.', 'strrev/strupr/strlwr are non-standard; write loops instead.', 'Make the destination of strcpy/strcat large enough.'])
-s += QA('g', 'Write a function to find the length of a string without using `strlen()`.', [('steps', ['Start a counter i at 0.', 'Move forward while `s[i]` is not the null character.', 'Return i – the number of characters before `\\0`.'])],
-        code=CODE('''
-#include <stdio.h>
-
-int my_len(const char s[]) {
-    int i = 0;
-    while (s[i] != '\\0')
-        i++;
-    return i;
-}
-
-int main(void) {
-    printf("%d\\n", my_len("Programming"));
-    return 0;
-}
-''', run=True))
-s += QA('y', 'Reverse the string "Programming" and check whether it is a palindrome.', [('work', '''
-Original : P r o g r a m m i n g
-Reversed : g n i m m a r g o r P
-strcmp("Programming", "gnimmargorP") != 0
-'''), 'The two strings differ (and also differ in the case of the first letter), so "Programming" is <b>not a palindrome</b>. A word like "madam" reads the same both ways, so `strcmp(str, rev) == 0` holds for it.'])
-s += QA('r', 'Write a function to extract a substring from position p for n characters. If n = 0, extract from p to the end.', [('steps', ['Find the length of the source string.', 'If n is 0, set n = length − p (everything from p to the end).', 'Copy characters src[p] … src[p+n−1] (stopping at the end of the source) into the result.', 'Write `\\0` after the last copied character.'])],
-        code=CODE('''
-#include <stdio.h>
-#include <string.h>
-
-void substr(const char src[], int p, int n, char res[]) {
-    int len = strlen(src), i, j = 0;
-    if (n == 0) n = len - p;
-    for (i = p; i < p + n && i < len; i++)
-        res[j++] = src[i];
-    res[j] = '\\0';
-}
-
-int main(void) {
-    char r[20];
-    substr("Programming", 3, 4, r);  printf("[%s]\\n", r);
-    substr("Programming", 3, 0, r);  printf("[%s]\\n", r);
-    return 0;
-}
-''', run=True))
-s += QA('y', 'What does `strcmp("Jerry", "Ferry")` return in sign, and why?', [('steps', ['The first characters differ: \'J\' (ASCII 74) and \'F\' (ASCII 70).', 'The difference 74 − 70 = 4 is positive, so the result is <b>positive</b>. (Some compilers return the difference itself, 4; others, such as the current glibc, return just 1 – so test only the <i>sign</i>.)', 'A positive value means the first string is "greater" than the second in ASCII order.'])])
