@@ -1,0 +1,12 @@
+{
+ "q2b": "Enter a string: programming\nOutput: poain",
+ "q3b": "Enter 10 integers: 4 8 15 16 23 42 7 9 10 5\nSum     = 139\nAverage = 13.90",
+ "q4b": "\n===== ATM MENU =====\n1. Check Balance\n2. Withdraw\n3. Deposit\n4. Exit\nEnter your choice: 1\nTotal balance = Rs 50000.00\n\n===== ATM MENU =====\n1. Check Balance\n2. Withdraw\n3. Deposit\n4. Exit\nEnter your choice: 2\nEnter amount to withdraw: 5000\nPlease collect cash.\nBalance after withdrawal = Rs 45000.00\n\n===== ATM MENU =====\n1. Check Balance\n2. Withdraw\n3. Deposit\n4. Exit\nEnter your choice: 3\nEnter amount to deposit: 2000\nDeposit successful.\nBalance after deposit = Rs 47000.00\n\n===== ATM MENU =====\n1. Check Balance\n2. Withdraw\n3. Deposit\n4. Exit\nEnter your choice: 1\nTotal balance = Rs 47000.00\n\n===== ATM MENU =====\n1. Check Balance\n2. Withdraw\n3. Deposit\n4. Exit\nEnter your choice: 4\nThank you for using the ATM.",
+ "q7b": "Enter a positive integer: 5\nFactorial of 5 = 120",
+ "q8b": "Enter name: Rahul Sharma\nEnter roll number: 101\nEnter department: Computer Science\nEnter year of admission: 2025\nEnter CGPA: 8.75\n\n--- Student Details ---\nName       : Rahul Sharma\nRoll No.   : 101\nDepartment : Computer Science\nAdmission  : 2025\nCGPA       : 8.75",
+ "q5b": "E\nDE\nCDE\nBCDE\nABCDE",
+ "q6a": "strlen(s1)      = 5\nafter strcpy s2 = Hello\nafter strcat s1 = HelloWorld\nstrcmp(\"abc\",\"abd\") = -1\nstrcmp(\"abc\",\"abc\") = 0",
+ "q6b": "arr[1] = 20\nstruct: 1 A 88.5, size = 12\nunion : d.i = 65, size = 4\nunion : d.c = Z (d.i is now overwritten)",
+ "q7a": "a = 10, *p = 10\na after *p = 25 : 25\n*q = 1, *(q+1) = 2, *(q+2) = 3",
+ "q8a": "Read from file: Asha 91"
+}
