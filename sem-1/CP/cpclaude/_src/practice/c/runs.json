@@ -1,0 +1,17 @@
+{
+ "p2a": "Enter three numbers: 12 45 31\nLargest = 45",
+ "p2b": "Enter a sentence: ram reads books\nram      code = 320\nreads    code = 527\nbooks    code = 542\nTotal tokens = 3",
+ "p3b": "Enter matrix A (9 values): 1 2 3 4 5 6 7 8 9\nEnter matrix B (9 values): 9 8 7 6 5 4 3 2 1\n\nA + B:\n  10  10  10\n  10  10  10\n  10  10  10\n\nTranspose of A:\n   1   4   7\n   2   5   8\n   3   6   9",
+ "p4b": "Enter number of terms: 8\nFibonacci series: 0 1 1 2 3 5 8 13 ",
+ "p7b": "Student 1 (name roll cgpa): Asha 101 8.6\nStudent 2 (name roll cgpa): Ravi 102 9.1\nStudent 3 (name roll cgpa): Meera 103 7.9\n\nName       Roll   CGPA\nAsha       101    8.60\nRavi       102    9.10\nMeera      103    7.90\n\nTopper: Ravi (9.10)",
+ "p8a": "How many numbers? 4\na[0] = 10\na[1] = 20\na[2] = 30\na[3] = 40\nSum = 100\ncalloc block: 0 0 0 0 ",
+ "p8b": "Enter name and marks: Asha 85\nEnter name and marks: Ravi 92\nEnter name and marks: Meera 78\n\nFile contents:\nAsha     85\nRavi     92\nMeera    78",
+ "p4a": "A(0,3) = 4\nA(1,2) = 4\nA(2,2) = 7",
+ "p5a": "Area = 12.57\nSquare of 2+3 = 25\nMax = 8\nDebug mode is ON",
+ "p5b": "    *\n   ***\n  *****\n *******\n*********",
+ "p6a": "x = 10, *p = 10, **pp = 10\nx after **pp = 99: 99\nnames[0] = Ram\nnames[1] = Sita\nnames[2] = Gita\nfp(4, 6) = 10",
+ "p6b": "Before swap: x = 10, y = 20\nAfter swap : x = 20, y = 10\nLargest in array = 89",
+ "p7a": "Asha, born 14/08/2007, CGPA 8.6",
+ "q1": "11\n5 6\n20 40\n3 3.5",
+ "q3a": "1 2 3 \n1 2 4 5 \n1 2 3 "
+}

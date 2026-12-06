@@ -1,0 +1,25 @@
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle
+fig, ax = plt.subplots(figsize=(6.2, 6.6)); ax.set_xlim(0, 11); ax.set_ylim(0, 13); ax.axis('off')
+K = dict(color='#1c3557', lw=1.2)
+def term(x, y, t): ax.add_patch(FancyBboxPatch((x-1.2, y-0.4), 2.4, 0.8, boxstyle='round,pad=0.02,rounding_size=0.4', fc='white', **K)); ax.text(x, y, t, ha='center', va='center', fontsize=10)
+def io(x, y, t, w=4.6): ax.add_patch(Polygon([(x-w/2+0.4, y+0.42), (x+w/2+0.4, y+0.42), (x+w/2-0.4, y-0.42), (x-w/2-0.4, y-0.42)], fc='white', **K)); ax.text(x, y, t, ha='center', va='center', fontsize=9, family='monospace')
+def proc(x, y, t, w=2.6): ax.add_patch(Rectangle((x-w/2, y-0.42), w, 0.84, fc='white', **K)); ax.text(x, y, t, ha='center', va='center', fontsize=9, family='monospace')
+def dec(x, y, t): ax.add_patch(Polygon([(x-2.3, y), (x, y+0.9), (x+2.3, y), (x, y-0.9)], fc='white', **K)); ax.text(x, y, t, ha='center', va='center', fontsize=8.5, family='monospace')
+def arr(x1, y1, x2, y2): ax.annotate('', xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle='-|>', color='#1c3557', lw=1.2))
+def ln(xs, ys): ax.plot(xs, ys, **K)
+X = 4.2
+term(X, 12.5, 'START'); arr(X, 12.1, X, 11.6)
+io(X, 11.2, 'read a, b, c'); arr(X, 10.78, X, 10.1)
+dec(X, 9.2, 'a>=b && a>=c ?'); ax.text(X+2.45, 9.35, 'Yes', fontsize=9)
+ln([X+2.3, 8.9], [9.2, 9.2]); arr(8.9, 9.2, 8.9, 8.45); proc(8.9, 8.05, 'max = a')
+arr(X, 8.3, X, 7.6); ax.text(X+0.12, 7.95, 'No', fontsize=9)
+dec(X, 6.7, 'b >= c ?'); ax.text(X+2.45, 6.85, 'Yes', fontsize=9)
+ln([X+2.3, 6.9], [6.7, 6.7]); arr(6.9, 6.7, 6.9, 5.95); proc(6.9, 5.55, 'max = b')
+arr(X, 5.8, X, 5.1); ax.text(X+0.12, 5.45, 'No', fontsize=9); proc(X, 4.7, 'max = c', 2.2)
+# merge lines
+ln([8.9, 8.9], [7.63, 3.55]); ln([6.9, 6.9], [5.13, 3.55]); ln([X, X], [4.28, 3.55])
+ln([X, 8.9], [3.55, 3.55]); arr(X, 3.55, X, 3.0)
+io(X, 2.6, 'print max'); arr(X, 2.18, X, 1.55); term(X, 1.15, 'STOP')
+plt.savefig('img/largest3_flow.png', dpi=200, bbox_inches='tight', facecolor='white')
