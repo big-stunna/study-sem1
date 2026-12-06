@@ -93,6 +93,15 @@ def TABLE(rows, widths=None):
     t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), PANEL), ('LINEBELOW', (0, 1), (-1, -1), 0.3, RULE), ('LINEBELOW', (0, -1), (-1, -1), 0.6, RULE), ('VALIGN', (0, 0), (-1, -1), 'TOP'),
                            ('LEFTPADDING', (0, 0), (-1, -1), 6), ('RIGHTPADDING', (0, 0), (-1, -1), 5), ('TOPPADDING', (0, 0), (-1, -1), 3.2), ('BOTTOMPADDING', (0, 0), (-1, -1), 3.2)]))
     return [t, Spacer(1, 6)]
+QST = ST('ques', fontName='Serif-I', fontSize=9.2, leading=13, textColor=colors.HexColor('#333b4d'), spaceAfter=0)
+QCODE = ParagraphStyle('qcode', fontName='Mono', fontSize=8.2, leading=11.3, textColor=colors.HexColor('#333b4d'))
+def QUES(text, code=None):
+    """the exam question, quoted in a light box with a navy bar on the left"""
+    cells = [Paragraph(T(text), QST)]
+    if code: cells += [Spacer(1, 3), _xp(code.strip('\n'), QCODE)]
+    t = Table([[cells]], colWidths=[CW]); t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#eef1f6')), ('LINEBEFORE', (0, 0), (0, -1), 2.2, NAVY),
+        ('LEFTPADDING', (0, 0), (-1, -1), 8), ('RIGHTPADDING', (0, 0), (-1, -1), 6), ('TOPPADDING', (0, 0), (-1, -1), 4), ('BOTTOMPADDING', (0, 0), (-1, -1), 5)]))
+    return [t, Spacer(1, 5)]
 def ITEM(label, title, *flow, need=42):
     """one numbered item: bold sans title with navy number in the gutter, body indented, thin rule above."""
     h = Paragraph(T(title), ST('h', fontName='Sans-B', fontSize=10, leading=13.5, leftIndent=GUT, bulletIndent=0, bulletFontName='Sans-B', bulletFontSize=11.5, bulletColor=NAVY,
