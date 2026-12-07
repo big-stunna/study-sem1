@@ -16,7 +16,7 @@ from pygments.token import Token
 
 FD = '/usr/share/fonts/noto/'
 for k, f in {'Serif': 'NotoSerif-Regular', 'Serif-B': 'NotoSerif-Bold', 'Serif-I': 'NotoSerif-Italic', 'Serif-BI': 'NotoSerif-BoldItalic',
-             'Sans': 'NotoSans-Regular', 'Sans-B': 'NotoSans-Bold', 'Mono': 'NotoSansMono-Regular', 'Mono-B': 'NotoSansMono-Bold'}.items():
+             'Sans': 'NotoSans-Regular', 'Sans-B': 'NotoSans-Bold', 'Mono': 'NotoSansMono-Regular', 'Mono-B': 'NotoSansMono-Bold', 'Math': 'NotoSansMath-Regular'}.items():
     pdfmetrics.registerFont(TTFont(k, FD + f + '.ttf'))
 pdfmetrics.registerFontFamily('Serif', normal='Serif', bold='Serif-B', italic='Serif-I', boldItalic='Serif-BI')
 pdfmetrics.registerFontFamily('Mono', normal='Mono', bold='Mono-B', italic='Mono', boldItalic='Mono-B')
@@ -25,7 +25,9 @@ RULE = colors.HexColor('#d9dce3'); RED = '#a3262a'
 W = A4[0] - 36 * mm; GUT = 11 * mm; CW = W - GUT
 PROBLEMS = []
 
-def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+def esc(t):
+    t = t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    return re.sub('([\u2192\u2248\u2261\u2265])', r'<font name="Math">\1</font>', t)
 def T(s):
     """text: `code` -> red mono; <b>, <i> kept; everything else escaped."""
     out = []; parts = s.split('`')
