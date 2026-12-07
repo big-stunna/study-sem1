@@ -1,11 +1,18 @@
 import os
+import cplib
+cplib.CW = cplib.W
 from cplib import *
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def PL(t): return [P(t)]
-def H(t): return SECTION(t, '')
+def H(t):
+    p = Paragraph(T(t), ST('sec', fontName='Sans-B', fontSize=12.5, leading=16, textColor=NAVY, spaceAfter=0))
+    tb = Table([[p]], colWidths=[W]); tb.setStyle(TableStyle([('LINEBELOW', (0,0), (-1,-1), 1.6, NAVY), ('LEFTPADDING', (0,0), (-1,-1), 0), ('BOTTOMPADDING', (0,0), (-1,-1), 4)]))
+    return [CondPageBreak(60*mm), Spacer(1, 9), tb, Spacer(1, 4)]
+_TABLE = TABLE
+def TABLE(rows, widths=None): return [KeepTogether(_TABLE(rows, widths))]
 def SL(t): return [Paragraph(T(t), ST('sub', fontName='Sans-B', fontSize=9.8, leading=13, textColor=NAVY, spaceBefore=5, spaceAfter=2, keepWithNext=1))]
 def KEY(t):
-    p = Paragraph(T(t), ST('key', fontSize=9.4, leading=13.5, spaceAfter=0))
+    p = [Paragraph(T(x), ST('key', fontSize=9.4, leading=13.5, spaceAfter=2)) for x in t.split('<br/>')]
     tb = Table([[p]], colWidths=[W]); tb.setStyle(TableStyle([('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#eef1f6')), ('LINEBEFORE', (0,0), (0,-1), 2.2, NAVY),
         ('LEFTPADDING', (0,0), (-1,-1), 8), ('RIGHTPADDING', (0,0), (-1,-1), 6), ('TOPPADDING', (0,0), (-1,-1), 4), ('BOTTOMPADDING', (0,0), (-1,-1), 5)]))
     return [tb, Spacer(1, 5)]
@@ -16,9 +23,10 @@ def go(name, num, title, sub, story):
 # ============================== UNIT 1
 u = []
 u += H('1. Hardware and software')
+u += PL('<b>Four functional units</b>: CPU, memory, input unit, output unit.')
 u += B(['<b>Computer</b>: a fast but literal-minded machine; it only follows exact instructions. Cycle: <b>Input → Process (CPU) → Output</b>.',
         '<b>CPU = Control Unit + ALU + Registers.</b> CU fetches, decodes and directs. ALU does arithmetic and logic (AND, OR, NOT, comparisons). Registers are tiny, very fast memory inside the CPU (Accumulator, Program Counter, Address Register, Instruction Register).',
-        '<b>Input unit</b> turns user data into binary (keyboard, mouse). <b>Output unit</b> turns binary results into human form (monitor, printer).'])
+        '<b>Memory</b> holds data and instructions (types in the table below). <b>Input unit</b> turns user data into binary (keyboard, mouse). <b>Output unit</b> turns binary results into human form (monitor, printer).'])
 u += TABLE([['Memory', 'Volatile?', 'Writable?', 'Note'], ['RAM', 'Yes', 'Read-write', 'Working memory of running programs'], ['ROM', 'No', 'Read only', 'Holds BIOS / firmware'],
             ['PROM', 'No', 'Once', 'Programmed once by the user'], ['EPROM', 'No', 'Yes', 'Erased with UV light'], ['EEPROM', 'No', 'Yes', 'Erased electrically; embedded systems']], [1, 1, 1.3, 3])
 u += B(['<b>Program</b>: instructions in a sequence that solve a problem. <b>Software</b>: a collection of executable programs. Source code is converted by a compiler into object code.'])
@@ -95,6 +103,18 @@ u += KEY('<b>n bits give 2^n values</b>; unsigned range 0 to 2^n − 1 (1 byte: 
 u += B(['<b>Decimal → binary</b>: divide by 2 repeatedly, read remainders bottom to top. 25 → 11001.', '<b>Binary → decimal</b>: add bit × 2^position (rightmost is position 0). 11001 = 16 + 8 + 1 = 25.',
         'Quick table: 5 = 101, 10 = 1010, 13 = 1101, 15 = 1111, 50 = 110010, 100 = 1100100, 128 = 10000000, 255 = 11111111.'])
 u += KEY('<b>ASCII</b>: standard mapping of characters to integer codes (7-bit, 0 to 127; extended 8-bit, 0 to 255). <b>\'A\'–\'Z\' = 65–90, \'a\'–\'z\' = 97–122, \'0\'–\'9\' = 48–57, space = 32, \'\\n\' = 10.</b> Lowercase = uppercase + 32. In C, `printf("%d", \'A\')` prints 65.')
+u += H('9. Key programs from the notes')
+u += SL('Sum of first N natural numbers (input 5)')
+u += CODE("""int n, sum = 0, i = 1;
+scanf("%d", &n);
+while (i <= n) { sum += i; i++; }
+printf("Sum = %d\\n", sum);""", "Sum = 15")
+u += SL('Student grade (input 50 60 30 70) and ASCII demo')
+u += CODE("""g = (m1 + m2 + m3 + m4) / 4;
+if (g < 40) printf("FAIL (avg=%.1f)\\n", g);
+else        printf("PASS (avg=%.1f)\\n", g);
+char c = 'A';
+printf("%c = %d\\n", c, c);     printf("%c\\n", c + 32);""", "PASS (avg=52.5)\nA = 65\na", side=False)
 go('Basics of Programming', 1, 'Basics of Programming', '6 hrs · 15% weightage', u)
 
 # ============================== UNIT 2
@@ -175,6 +195,48 @@ u += SNIP('while (condition) { body; update; }\ndo { body; } while (condition); 
 u += B(['A for loop equals `init; while (cond) { body; update; }`. Make sure the condition eventually becomes false.',
         '<b>Nested loops</b>: the inner loop runs completely for each iteration of the outer one. Outer = rows, inner = columns (patterns, tables).',
         '<b>break</b>: leaves the innermost loop or switch. <b>continue</b>: skips the rest of the current iteration (in a for loop, jumps to the update step); loops only. <b>goto label;</b>: unconditional jump; makes spaghetti code, avoid it (accepted only to escape deeply nested loops).'])
+u += H('9. Key programs from the notes')
+u += SL('Pre/post increment, ternary, type conversion')
+u += CODE("""a = 10; x = 50 + ++a;        /* x=61 a=11 */
+a = 10; x = 50 + a++;        /* x=60 a=11 */
+a = 10; b = 20; x = a++ + --b;   /* 10 + 19 = 29; a=11 b=19 */
+y = (x > 9) ? 100 : 200;     int max = (a > b) ? a : b;
+f2 = i2 / 100;               /* i2 = -150: int/int = -1 -> -1.000000 */
+f2 = (float) i2 / 100;       /* -1.500000 */""")
+u += SL('if-else-if ladder (marks 85) and nested if (num 15)')
+u += CODE("""if (marks >= 90)      grade = 'A';
+else if (marks >= 80) grade = 'B';
+else if (marks >= 70) grade = 'C';
+else if (marks >= 60) grade = 'D';
+else                  grade = 'F';
+if (num % 3 == 0) {
+    printf("divisible by 3\\n");
+    if (num % 5 == 0) printf("divisible by 3 AND 5\\n");
+}""", "Grade: B\n15 is divisible by 3\n15 is divisible by 3 AND 5", side=False)
+u += SL('switch with fall-through grouping, and a calculator')
+u += CODE("""switch (marks / 10) {
+    case 10: case 9: case 8: grade = 'A'; break;   /* 80-100 */
+    case 7:  case 6:         grade = 'B'; break;   /* 60-79  */
+    case 5:                  grade = 'C'; break;   /* 50-59  */
+    default:                 grade = 'F'; break;
+}
+switch (op) {
+    case '+': printf("%d\\n", n1 + n2); break;
+    case '/': if (n2 == 0) printf("division by zero\\n");
+              else printf("%.2f\\n", (float)n1 / n2);  break;
+    default:  printf("unknown operator\\n");
+}""", "marks 85 -> Grade A\n7 / 2 -> 3.50", side=False)
+u += SL('Loops: while, do-while (runs once), for; nested patterns')
+u += CODE("""while (i <= n) { f *= i; i++; }                  /* 5! = 120 */
+do { printf("runs once\\n"); } while (n > 10);   /* body executes once */
+for (k = 1; k <= 5; k++) printf("7 x %d = %d\\n", k, 7 * k);
+for (i = 1; i <= 5; i++) {                      /* right triangle */
+    for (j = 1; j <= i; j++) printf("* ");
+    printf("\\n");
+}""", "5! = 120\nruns once\n7 x 1 = 7 ... 7 x 5 = 35\n*\n* *\n* * *\n* * * *\n* * * * *", side=False)
+u += SL('break leaves the inner loop, continue skips one iteration')
+u += CODE("""for (j = 0; j < 5; j++) { if (j == 2) break;    printf("%d ", j); }   /* 0 1     */
+for (j = 0; j < 5; j++) { if (j == 2) continue; printf("%d ", j); }   /* 0 1 3 4 */""")
 go('Features of C & Control Structures', 2, 'Features of C & Control Structures', '8 hrs · 20% weightage', u)
 
 # ============================== UNIT 3
@@ -322,7 +384,9 @@ int ackermann(int m, int n) {
     if (m == 0) return n + 1;
     if (n == 0) return ackermann(m - 1, 1);
     return ackermann(m - 1, ackermann(m, n - 1));
-}""", "2^10 = 1024\ngcd(48,18) = 6\ndigit_sum(4096) = 19\nA(1,2) = 4   A(2,3) = 9\nA(3,2) = 29  A(3,3) = 61", side=False)
+}
+/* power(2,10)=1024  gcd(48,18)=6  digit_sum(4096)=19
+   ackermann: A(1,2)=4  A(2,3)=9  A(3,2)=29  A(3,3)=61 */""")
 u += SL('Tower of Hanoi, 3 disks (2^3 − 1 = 7 moves)')
 u += OUTBOX("""hanoi(3, 'L', 'R', 'C'):
 Move disk 1: L -> R     Move disk 3: L -> R
@@ -350,7 +414,8 @@ void apply(int arr[], int n, int (*fn)(int)) {
 }
 int compute(int a, int b, int *psum, int *pdiff) {
     *psum = a + b;  *pdiff = a - b;  return a * b;
-}""", "{1,2,3,4} squared:\n1 4 9 16\ncompute(10,3,..):\nsum=13 diff=7 prod=30", side=False)
+}
+/* apply(a, 4, square) on {1,2,3,4} -> 1 4 9 16 ;  compute(10, 3, ..) -> sum=13 diff=7 prod=30 */""")
 go('Recursion & Pointers', 4, 'Recursion & Pointers', '8 hrs · 20% weightage', u)
 
 # ============================== UNIT 5
@@ -412,13 +477,15 @@ struct student s3 = s1;               /* whole-struct copy */
 strcpy(s3.name, "Meera");  s3.fees += 1500;     /* s1 unaffected */
 /* nested: s1.dob.mm = 10;   sizeof(struct student) = 28 */""", "1 Rahul 45000.00\n2 Asha 0.00\n1 Meera 46500.00", side=False)
 u += SL('Structure by value, by pointer')
-u += CODE("""COMPLEX add(COMPLEX a, COMPLEX b) {           /* by value, returns struct */
+u += CODE("""typedef struct { float r, i; } COMPLEX;
+COMPLEX add(COMPLEX a, COMPLEX b) {           /* by value, returns struct */
     COMPLEX t;  t.r = a.r + b.r;  t.i = a.i + b.i;  return t;
 }
 void scale(COMPLEX *z, float k) { z->r *= k;  z->i *= k; }   /* modifies original */
 /* x = {4,5}, y = {10,15}:  add -> 14 + 20i ;  scale(&x, 2) -> 8 + 10i */""")
 u += SL('Union: members share memory')
 u += CODE("""union height { char fps[8]; int cgs; float mks; };
+struct person { int id; char kind; union height h; };
 union height u;
 u.cgs = 178;   /* as int: 178 */
 u.mks = 1.78f; /* overwrites: float 1.78, int is now garbage */""", "sizeof(union height) = 8\nsizeof(struct person) = 16", side=False)
