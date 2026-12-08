@@ -415,7 +415,8 @@ void apply(int arr[], int n, int (*fn)(int)) {
 int compute(int a, int b, int *psum, int *pdiff) {
     *psum = a + b;  *pdiff = a - b;  return a * b;
 }
-/* apply(a, 4, square) on {1,2,3,4} -> 1 4 9 16 ;  compute(10, 3, ..) -> sum=13 diff=7 prod=30 */""")
+/* apply(a, 4, square) on {1,2,3,4} -> 1 4 9 16
+   compute(10, 3, &s, &d) -> sum=13 diff=7 prod=30 */""")
 go('Recursion & Pointers', 4, 'Recursion & Pointers', '8 hrs · 20% weightage', u)
 
 # ============================== UNIT 5
