@@ -19,7 +19,7 @@ export function t(s) {
   out.push(fmt(s.slice(last)));
   return out.join("");
 }
-const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*(?!\*)(.+?)\*/g, "$1<i>$2</i>");
+const fmt = s => esc(s.replace(/\\u([0-9A-Fa-f]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*(?!\*)(.+?)\*/g, "$1<i>$2</i>");
 
 const mk = id => `<span class="mk">@@${id.replace(/\d/g, d => String.fromCharCode(97 + +d) + "Z")}@@</span>`;
 let uid = 0;
