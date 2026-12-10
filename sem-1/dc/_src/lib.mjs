@@ -69,7 +69,7 @@ export function render(meta, blocks, pages = {}) {
   const keyHtml = Object.keys(tries).length ? `<section class="key"><h1 id="key">${mk("key")}<span class="no">Answers</span>Try-yourself answers</h1>${
     Object.entries(tries).map(([c, its]) => `<h3>Chapter ${c}</h3><ol>${its.map(i => `<li>${t(i.a)}</li>`).join("")}</ol>`).join("")}</section>` : "";
   const idxHtml = `<section class="idx"><h1 id="idx">${mk("idx")}<span class="no">Index</span>Formula index</h1>${rules.map(r => `<a href="#${r.id}"><span>${r.ch ? "Ch " + r.ch + " · " : ""}${esc(r.title)}</span><span class="dots"></span><span class="pg">${pages[r.id] ?? ""}</span></a>`).join("")}</section>`;
-  toc.push({ id: "idx", label: "Formula index" });
+  if (!meta.noIndex) toc.push({ id: "idx", label: "Formula index" });
   if (keyHtml) toc.push({ id: "key", label: "Try-yourself answers" });
 
   const tocHtml = `<section class="toc"><h1 class="plain">Contents</h1>${toc.map(e =>
@@ -78,7 +78,7 @@ export function render(meta, blocks, pages = {}) {
   const cover = `<section class="cover"><div class="eyebrow">${esc(meta.eyebrow)}</div><h1>${t(meta.title)}</h1><p class="sub">${t(meta.subtitle)}</p>
     <div class="foot">${esc(meta.foot)}</div></section>`;
 
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${fullCss()}${css}${colorCss(meta.unit)}</style></head><body>${cover}${tocHtml}${body.join("")}${idxHtml}${keyHtml}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${fullCss()}${css}${colorCss(meta.unit)}${meta.compact ? compactCss : ""}</style></head><body>${cover}${tocHtml}${body.join("")}${meta.noIndex ? "" : idxHtml}${keyHtml}</body></html>`;
 
   function blk(b, ch) {
     switch (b.k) {
@@ -217,3 +217,16 @@ const katexCss = () => {
   return c.replace(/url\(fonts\/([^)]+)\)/g, (_, f) => `url("${base}fonts/${f}")`);
 };
 export const fullCss = () => katexCss();
+
+const compactCss = `
+html { font-size: 9.6pt; line-height: 1.45 }
+.glance, .tip, .mist, .try { display: none }
+h1.chap { margin-top: 5mm; margin-bottom: 3mm; font-size: 18pt }
+h2 { margin: 5mm 0 2mm }
+p { margin: 0 0 2mm }
+.rule { margin: 2.5mm 0; padding: 2.5mm 4mm }
+.ex { margin: 2.5mm 0 }
+.q { padding: 2.5mm 4mm 0 } .sol { padding: 1mm 4mm 2.5mm; gap: 4mm }
+.step { margin: 1mm 0 }
+figure { margin: 2mm 0 } figure svg { width: 150px }
+`;

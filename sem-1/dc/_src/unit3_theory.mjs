@@ -2,6 +2,8 @@ import { blocks as src } from "./unit3.mjs";
 import { build, P, H, RL, FG, EX, NEW } from "./theory_lib.mjs";
 const r = String.raw;
 export const meta = {
+  noIndex: true,
+  compact: true,
   eyebrow: "Unit 3 · Infinite Sequences and Series",
   title: "Differential Calculus: Unit 3, Theory Guide",
   subtitle: "Sequences, series and their convergence tests, power series, Taylor and Maclaurin series, explained in plain words with two practice examples after each topic.",

@@ -2,6 +2,8 @@ import { blocks as src } from "./unit1.mjs";
 import { build, P, H, RL, FG, EX, NEW } from "./theory_lib.mjs";
 const r = String.raw;
 export const meta = {
+  noIndex: true,
+  compact: true,
   eyebrow: "Unit 1 · Function of a Single Variable",
   title: "Differential Calculus: Unit 1, Theory Guide",
   subtitle: "Limits, continuity, differentiability, mean value theorems and L'Hôpital's rule, explained in plain words with two practice examples after each topic.",

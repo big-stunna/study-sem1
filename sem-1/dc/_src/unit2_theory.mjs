@@ -2,6 +2,8 @@ import { blocks as src } from "./unit2.mjs";
 import { build, P, H, RL, FG, EX, NEW } from "./theory_lib.mjs";
 const r = String.raw;
 export const meta = {
+  noIndex: true,
+  compact: true,
   eyebrow: "Unit 2 · Functions of Several Variables",
   title: "Differential Calculus: Unit 2, Theory Guide",
   subtitle: "Limits and continuity in two variables, partial derivatives, chain rule, extrema, Lagrange multipliers, tangent planes, Jacobians and errors, explained in plain words with two practice examples after each topic.",

@@ -2,6 +2,8 @@ import { blocks as src } from "./unit4.mjs";
 import { build, P, H, RL, FG, EX, NEW } from "./theory_lib.mjs";
 const r = String.raw;
 export const meta = {
+  noIndex: true,
+  compact: true,
   eyebrow: "Unit 4 · Vector Calculus",
   title: "Differential Calculus: Unit 4, Theory Guide",
   subtitle: "Vector-valued functions, arc length, gradient, divergence and curl, tangent and normal vectors, curvature, velocity and acceleration, explained in plain words with two practice examples after each topic.",

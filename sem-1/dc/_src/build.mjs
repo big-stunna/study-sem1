@@ -21,9 +21,9 @@ async function pdf(pages) {
   await page.evaluateHandle("document.fonts.ready");
   await page.pdf({
     path: outPath, format: "A4", printBackground: true, displayHeaderFooter: true,
-    margin: { top: "20mm", bottom: "20mm", left: "20mm", right: "20mm" },
-    headerTemplate: `<div style="font:8px sans-serif;color:${ACC};font-weight:600;width:100%;padding:0 20mm;display:flex;justify-content:space-between"><span>${meta.header}</span><span>${meta.eyebrow}</span></div>`,
-    footerTemplate: `<div style="font:8px sans-serif;color:#6b6b70;width:100%;padding:0 20mm;display:flex;justify-content:space-between"><span>Adani University · Differential Calculus</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+    margin: meta.compact ? { top: "16mm", bottom: "16mm", left: "16mm", right: "16mm" } : { top: "20mm", bottom: "20mm", left: "20mm", right: "20mm" },
+    headerTemplate: `<div style="font:8px sans-serif;color:${ACC};font-weight:600;width:100%;padding:0 ${meta.compact?16:20}mm;display:flex;justify-content:space-between"><span>${meta.header}</span><span>${meta.eyebrow}</span></div>`,
+    footerTemplate: `<div style="font:8px sans-serif;color:#6b6b70;width:100%;padding:0 ${meta.compact?16:20}mm;display:flex;justify-content:space-between"><span>Adani University · Differential Calculus</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
   });
   await page.close();
 }
