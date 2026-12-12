@@ -10,8 +10,8 @@ d.h2("Functional roles")
 d.table([["Role","What they do"],
 ["Initiator / Catalyst","Opens with definitions and a balanced framework (technological, economic, ethical). High risk, high reward: start only if you know the topic well."],
 ["Concept contributor / Data anchor","Adds arguments, statistics, policy and trade-offs; keeps the discussion evidence-rich."],
-["Moderator / Bridge-builder","Calms cross-talk and links opposing views: 'Both views have merit; let us compare short-term capital cost with long-term savings.'"],
-["Gatekeeper / Equalizer","Brings in quiet members: 'We have not heard Priya on cybersecurity; Priya, your thoughts?'"],
+["The Bridge-Builder / Moderator","Calms cross-talk and links opposing views: 'Both views have merit; let us compare short-term capital cost with long-term savings.'"],
+["Gatekeeper / Equalizer","Notices silent or intimidated participants and creates psychological safety: 'We have not yet heard Priya's perspective on the cybersecurity implications; Priya, would you share your thoughts?'"],
 ["Summarizer","Closes with a balanced summary of agreements and open issues, without adding new personal opinions."]],[48,126])
 d.h2("Handling a 'fish market' (chaotic GD)")
 d.p("Shouting louder leads to disqualification. Instead: (1) lean in slightly with an open palm at chest level, (2) calmly address the process: 'Friends, we are speaking over one another and losing evaluator points; let us establish order', (3) <b>piggyback</b>: wait for a pause, validate the point briefly, then pivot: 'Building on Rahul's point on renewable intermittency, the missing variable is grid-scale battery storage...'")
@@ -28,14 +28,15 @@ d.q("MEDIUM","What is the piggybacking technique?","Wait for a loud speaker to p
 d.q("MEDIUM","What are the duties and pitfalls of the Summarizer?","Duty: give a balanced closing that reflects points of consensus and unresolved debates. Pitfall: adding new personal opinions or favouring one side, which is penalized because it is no longer a neutral summary and shows poor listening.")
 d.q("HARD","Two participants are shouting at each other. As Moderator, write the intervention and explain why it earns marks.","'Both perspectives hold merit. Let us compare the short-term capital cost with the long-term operational savings, and hear one point at a time.' It remains calm, depersonalizes the dispute, credits both sides and restores structure, scoring on leadership, emotional intelligence and communication.")
 
+d.box("<b>HIGH-PROBABILITY EXAM TOPICS (from the guide):</b><br/>- Explain the five core assessment pillars evaluated by hiring panels during a corporate technical Group Discussion.<br/>- Deconstruct the strategic role of 'The Bridge-Builder / Moderator' in a GD. Provide a sample dialogue demonstrating how a candidate defuses an aggressive dispute between peers.<br/>- What is the 'Piggybacking' technique? How does it enable a candidate to enter a high-intensity discussion without resorting to shouting?<br/>- What are the responsibilities and common pitfalls of 'The Summarizer' in a GD? Why is introducing new personal claims during the summary heavily penalized?","#FFF6D6","#B8860B")
 d.h1("2. Interview Skills and Mock Interviews")
 d.p("An interview is a structured <b>two-way</b> evaluation of technical competence, communication, honesty and culture fit.")
 d.h2("Three-phase lifecycle")
-d.bl(["<b>Pre-interview:</b> research the employer (reports, leaders, launches, tech stack, values); map your projects to the Job Description; rehearse a 90-second elevator pitch.","<b>During:</b> the first 90 seconds set the interviewer's impression. Upright posture, steady eye contact, warm smile. In coding / design tasks <b>think aloud</b> instead of freezing.","<b>Post-interview:</b> never answer 'No questions'; ask a thoughtful one (e.g. about the deployment pipeline for a fresher). Send a personalized thank-you email within 24 hours."])
+d.bl(["<b>Pre-interview:</b> research the employer (reports, leaders, launches, tech stack, values); map your projects to the Job Description; rehearse a 90-second elevator pitch.","<b>During:</b> the first 90 seconds set the interviewer's impression. Upright posture, steady eye contact, warm smile. In coding / design tasks <b>think aloud</b> instead of freezing.","<b>Post-interview:</b> never say 'No, I have no questions.'; ask a thoughtful one (e.g. about the deployment pipeline for a fresher). Send a personalized thank-you email within 24 hours."])
 d.h2("Tough HR questions")
-d.bl(["<b>'Tell me about yourself':</b> Present - Past - Future. Present: current study and core skills; Past: key projects, hackathons, internships; Future: why this role is the next step.",
-"<b>'Greatest weakness':</b> avoid clichés ('I'm a perfectionist'). Name a real growth area and show how you are fixing it. e.g. weak unit-test coverage, now using TDD with Jest tests before backend code.",
-"<b>'Why should we hire you?':</b> align your stack and reliability with their immediate needs and show you need little onboarding."])
+d.bl(["<b>'Tell me about yourself.':</b> Present - Past - Future. Present: current study and core skills; Past: key projects, hackathons, internships; Future: why this role is the next step.",
+"<b>'Greatest weakness':</b> avoid clichés ('I am too much of a perfectionist', 'I work too hard'). Name a real growth area and show how you are fixing it. e.g. weak unit-test coverage, now using TDD with Jest tests before backend code.",
+"<b>'Why should we hire you over other candidates?':</b> align your stack and reliability with their immediate needs and show you need little onboarding."])
 d.h2("STAR method for behavioral questions")
 d.p("Over 80% of engineering interviews use 'Tell me about a time when...' questions.")
 d.table([["Letter","Meaning","Share of answer"],["S - Situation","Context or project constraint","15%"],["T - Task","Your specific responsibility or goal","15%"],["A - Action","Concrete steps YOU took (tools, decisions)","50%, the heart"],["R - Result","Measurable outcome and lessons learned","20%"]],[40,94,40])
@@ -50,11 +51,12 @@ d.q("MEDIUM","Why is STAR favoured for behavioral questions, and which part is m
 d.q("MEDIUM","How should you answer 'What is your greatest weakness?'","Avoid fake weaknesses like 'I work too hard'. Pick a genuine, non-critical growth area and show concrete steps taken, e.g. 'I used to neglect unit tests; in my capstone I adopted TDD and wrote Jest tests before backend logic.'")
 d.q("HARD","You are given an unfamiliar system design problem in a technical interview. What strategy should you use?","Think aloud so the interviewer sees structured reasoning; clarify requirements and assumptions; break the problem into components; start with a simple workable design and then refine for scale and trade-offs; if stuck, state what you know and how you would find out rather than going silent or bluffing.")
 
+d.box("<b>HIGH-PROBABILITY EXAM TOPICS (from the guide):</b><br/>- Explain the STAR methodology for answering behavioral interview questions and describe why it is favored by Fortune 500 engineering recruiters.<br/>- Deconstruct the 'Present-Past-Future' formula for 'Tell me about yourself.'<br/>- How should an engineering candidate professionally address their 'greatest weakness' in a placement interview without damaging their candidacy?<br/>- What strategies should an engineer employ when faced with a complex, unfamiliar system design or coding problem during a technical interview?","#FFF6D6","#B8860B")
 d.h1("3. Workplace Etiquette and Corporate Communication")
 d.h2("Professional decorum")
 d.bl(["<b>Punctuality and presentation:</b> punctuality signals integrity; arrive 5 minutes early; follow the dress code (business formal / casual / smart casual).","<b>Open-plan etiquette:</b> keep voices low, use headphones for audio, avoid personal calls in work areas, treat noise-cancelling headphones as 'do not interrupt unless production is down'.","<b>Managing up and the 'No Surprises' rule:</b> never let your manager be blindsided by delays or blockers; escalate early and bring at least two feasible, costed solutions."])
 d.h2("SBI feedback model (Center for Creative Leadership)")
-d.bl(["<b>S - Situation:</b> the exact time, meeting or commit.","<b>B - Behavior:</b> the observable action, without subjective adjectives.","<b>I - Impact:</b> the concrete consequence for the team or system."])
+d.bl(["<b>S - Situation:</b> the exact time, meeting or commit, e.g. 'During yesterday's Phase 1 architecture sprint review...'.","<b>B - Behavior:</b> the observable action, without subjective adjectives, e.g. '...you interrupted the DevOps engineer three times while they explained deployment risks...'.","<b>I - Impact:</b> the concrete consequence, e.g. '...which caused the team to miss critical firewall configuration warnings and created defensive friction.'"])
 d.p("Feedback must target behavior and impact, never character.")
 d.cmp("Peer feedback on a pull request",
  ["\"Your pull request is completely terrible and sloppy. You clearly don't know how to write clean code, and your carelessness is dragging our whole sprint velocity down. Fix it immediately.\""],
@@ -64,9 +66,11 @@ d.cmp("Peer feedback on a pull request",
 d.q("EASY","What is the 'No Surprises' rule?","Communicate delays and technical blockers to your manager early so they are never blindsided; bring at least two feasible solutions with the problem.")
 d.q("EASY","Expand SBI.","Situation, Behavior, Impact.")
 d.q("MEDIUM","List three open-plan office etiquette rules for junior engineers.","Keep your voice low; use headphones for audio and avoid personal calls in work areas; respect colleagues wearing noise-cancelling headphones by not interrupting unless there is a production emergency.")
+d.q("MEDIUM","Explain the SBI model and contrast it with the traditional 'Feedback Sandwich'.","SBI states the Situation (when / where), the observable Behavior (no judgments) and its Impact (consequence), then proposes a way forward, so the receiver gets a clear, objective message about behavior, not character. The Feedback Sandwich wraps criticism between two compliments; it can bury the real issue, feel insincere and leave the receiver unsure what to change. SBI is direct but respectful and specific.")
 d.q("MEDIUM","Why is early escalation of a blocker a sign of professional maturity?","It lets managers re-plan, add resources or reset client expectations before damage occurs, builds trust, and shows accountability. Hiding delays turns small issues into crises.")
 d.q("HARD","How should you respond when a senior architect harshly criticizes your design?","Stay calm and do not react defensively. Listen fully, paraphrase to confirm understanding, thank them, separate the technical point from the tone, ask for specifics (an SBI-style example), and agree on a plan with a time to revisit. Reflect afterwards on what is valid.")
 
+d.box("<b>HIGH-PROBABILITY EXAM TOPICS (from the guide):</b><br/>- Explain the SBI framework for constructive technical feedback and contrast it with the traditional 'Feedback Sandwich'.<br/>- Discuss the 'No Surprises' rule in upward communication. Why is early escalation of blockers a mark of professional maturity?<br/>- Detail three critical open-plan workplace etiquette guidelines for junior software engineers.<br/>- How should an engineer professionally receive harsh or critical feedback from a senior technical architect without reacting defensively?","#FFF6D6","#B8860B")
 d.h1("4. Digital Communication and Online Meeting Etiquette")
 d.h2("Video conferencing hygiene")
 d.bl(["<b>Framing:</b> light in front of your face (no backlight from a window); webcam at eye level; clean background.","<b>Audio:</b> use a noise-cancelling headset (laptop mics catch keyboard and fan noise); stay <b>muted</b> unless speaking.","<b>Virtual eye contact:</b> look into the camera lens, not at your own image; nod and show engagement.","<b>Screen sharing checklist:</b> (1) close personal chats, (2) close confidential tabs, (3) turn off notifications, (4) share only the specific window, not the whole desktop."])
@@ -83,6 +87,7 @@ d.q("MEDIUM","Give four video-conferencing protocols for a remote client present
 d.q("MEDIUM","What is screen-sharing hygiene? List the pre-share checklist.","Preventing accidental exposure of private or confidential content. Close personal messaging apps, close confidential tabs, disable OS notifications, and share only the target application window.")
 d.q("HARD","Discuss how @channel and @here should be used in a team spread across several time zones.","Use them only for real emergencies because they alert everyone regardless of local time, harming deep work and sleep. For routine updates, post in the proper channel or thread, tag specific people, and respect overlap hours; reserve urgent pings for the on-call rotation.")
 
+d.box("<b>HIGH-PROBABILITY EXAM TOPICS (from the guide):</b><br/>- Explain the 'One-Message Rule' in asynchronous communication (Slack / MS Teams) and why fragmented messaging drains developer productivity.<br/>- Detail four essential video conferencing protocols for a remote corporate client presentation.<br/>- What is 'Screen-Sharing Hygiene'? Describe the pre-sharing checklist.<br/>- Discuss the ethical use of @channel and @here in distributed teams across international time zones.","#FFF6D6","#B8860B")
 d.h1("5. Cross-Cultural Communication and Indian Workplace Values")
 d.h2("Frameworks")
 d.bl(["<b>High vs low context (Edward T. Hall):</b> low-context cultures (USA, Germany, Netherlands) are direct and literal; high-context cultures (India, Japan, Middle East) rely on shared context, relationships and non-verbal cues. Indian engineers in MNCs should be explicit in technical specs and not read directness as rudeness.",
@@ -90,7 +95,7 @@ d.bl(["<b>High vs low context (Edward T. Hall):</b> low-context cultures (USA, G
 d.h2("Indian Knowledge Systems (IKS) values at work")
 d.table([["Value","Meaning in the workplace"],
 ["Maryada","Professional dignity, integrity and boundaries: raise technical truth without insulting the person."],
-["Vasudhaiva Kutumbakam","'The world is one family': inclusivity, empathy and breaking silos between QA, DevOps and Product."],
+["Vasudhaiva Kutumbakam","'The World is One Family.': inclusivity, empathy and breaking silos between QA, DevOps and Product."],
 ["Sadhana","Engineering as a craft: continuous learning, clean code, relentless debugging."],
 ["Nishkama Karma","Doing one's duty well without anxiety over praise or promotion (Bhagavad Gita 2.47); reduces burnout and imposter syndrome."]],[44,130])
 d.h2("Reconciling respect with Agile empowerment")

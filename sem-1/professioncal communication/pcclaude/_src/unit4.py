@@ -29,10 +29,10 @@ d.q("HARD","Apply the Three-Act narrative arc to a presentation on a new intrusi
 d.h1("2. Public Speaking and Managing Glossophobia")
 d.p("<b>Glossophobia</b> (fear of public speaking) affects over 75% of people. Goal: not to remove fear, but to manage it with disciplined technique.")
 d.h2("Physiology of stage fright")
-d.p("The amygdala treats social judgment as a threat and triggers a <b>fight, flight or freeze</b> response: adrenaline and cortisol surge, heart rate rises, breathing turns shallow, blood vessels constrict (cold, trembling hands) and saliva falls (dry mouth). The amygdala also suppresses the <b>prefrontal cortex</b>, the part that handles working memory and word recall, hence blanking.")
+d.p("The amygdala treats social judgment as a threat and triggers a <b>'Fight, Flight, or Freeze'</b> cascade (amygdala hijack): adrenaline and cortisol surge, heart rate rises, breathing turns shallow, blood vessels constrict (cold, trembling hands) and saliva falls (dry mouth). The amygdala also suppresses the <b>prefrontal cortex</b>, the part that handles working memory and word recall, hence blanking.")
 d.h2("Coping strategies")
 d.bl(["<b>Box breathing (4-4-4-4):</b> inhale 4 s, hold 4 s, exhale 4 s, hold empty 4 s; repeat 4 times. Activates the vagus nerve / parasympathetic system and lowers heart rate.",
-"<b>Cognitive reframing:</b> fear and excitement feel physically identical, so say 'I'm excited to share my findings'. Shift focus from 'How do I look?' to 'What value am I giving them?'.",
+"<b>Cognitive reframing:</b> fear and excitement feel physically identical, so say 'I am excited to share my engineering findings' instead of 'I am terrified of failing'. Shift focus from 'How do I look?' to 'What value am I giving them?'.",
 "<b>First-60-seconds rule:</b> the most vulnerable moment. Memorize your opening hook word for word; once it goes smoothly cortisol settles and working memory returns."])
 d.h2("Delivery methods")
 d.table([["Mode","What it is","Pros","Cons","Best use"],
@@ -54,8 +54,8 @@ d.bl(["<b>Pitch and inflection:</b> avoid flat monotone (audience drifts within 
 "<b>Volume and projection:</b> speak from the diaphragm, not the throat; reach the back of the room; drop volume to draw people in for a key point, raise it for the punchline.",
 "<b>Power pause (2-3 s):</b> (a) before a key insight to signal it, (b) after it so listeners can process, (c) replaces fillers like 'um', 'uh', 'you know'."])
 d.h2("Kinesics (body language)")
-d.bl(["<b>Grounded stance:</b> feet shoulder-width apart, weight even, open chest; avoid swaying and aimless pacing.",
-"<b>Gestures and the Power Zone:</b> between belt and collarbone; open palms; descriptive gestures for scale or contrast. Avoid fig-leaf hands, crossed arms, hands in pockets.",
+d.bl(["<b>Grounded stance:</b> feet shoulder-width apart, weight even, open chest; avoid shifting weight foot to foot (the 'nervous sway') and pacing aimlessly like a caged animal.",
+"<b>Gestures and the Power Zone:</b> between belt and collarbone; open palms; descriptive gestures for scale or contrast. Never clasp hands in front (the 'fig-leaf pose'), cross arms defensively or put hands in pockets; use outward or upward open palms to show honesty.",
 "<b>Eye contact, 3-second rule:</b> hold one person's gaze for a full thought (~3 s), then move to another area. Think of Left, Center, Right zones.",
 "<b>Purposeful movement (Triangle technique):</b> left for Point A, center for transitions, right for Point B, step forward for the call to action; stand still when stating critical data."])
 d.cmp("Non-verbal behavior in a project defense",
@@ -86,8 +86,8 @@ d.table([["Data / concept","Visual","Design rule"],
 d.h2("Tools")
 d.bl(["<b>Microsoft PowerPoint:</b> corporate standard; vector alignment, morph transitions, embedded media.","<b>LaTeX Beamer:</b> best for mathematical rigor and publication-quality slides (TikZ diagrams).","<b>Google Slides / Canva:</b> cloud collaboration for sprint reviews and brainstorming."])
 d.cmp("Slide on battery test results",
- ["Header: 'Battery Performance Results'. Four bullets describing tests, quick degradation of NMC cells, better retention of the new electrolyte, 1,500 cycles at 45 C. A tiny, unreadable pasted graph with 8-pt labels."],
- ["Headline (30 pt bold): \"VoltCell's Solid-State Battery Retained 92% Capacity After 1,500 Charge Cycles at 45 C.\" A large line chart over 80% of the slide: bold green VoltCell vs dashed grey standard NMC. Callout at 1,500 cycles: '38% higher capacity retention under thermal stress'."],
+ ["The traditional bullet-ridden 'Wall of Text' slide. Header: 'Battery Performance Results'. Four bullets describing tests, quick degradation of NMC cells, better retention of the new electrolyte, 1,500 cycles at 45 C. A tiny, unreadable pasted graph with 8-pt labels."],
+ ["Headline (30 pt bold): \"VoltCell's Solid-State Battery Retained 92% Capacity After 1,500 Charge Cycles at 45 C.\" A large line chart over 80% of the slide: bold green VoltCell vs dashed grey standard NMC. Callout at 1,500 cycles: '38% higher capacity retention under thermal stress'. (Series labelled 'VoltCell Solid-State' vs 'Standard NMC Cell'.)"],
  "topic header gives no takeaway; bullets cause split attention; the graph proves nothing.",
  "headline delivers the finding at once; large visual proves it; audience looks at the speaker.")
 d.q("EASY","What is the split-attention effect?","When a slide full of text is shown while the speaker talks, the audience's verbal processing channel is overloaded, so they cannot read and listen simultaneously and learn less.")
