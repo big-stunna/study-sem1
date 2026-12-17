@@ -1,0 +1,36 @@
+"""section number -> [(slide number, caption, clip(x0,y0,x1,y1 as fractions), width %)]"""
+FULL = (0, .115, 1, .945)
+FIGS = {1: {
+ '1.1': [(3, 'Biotic and abiotic components and how they interact', FULL, 82)],
+ '1.2': [(5, 'Disciplines that make up environmental science', FULL, 82)],
+ '2.1': [(10, 'Why we study environmental science', FULL, 82)],
+ '2.2': [(12, 'Role of computer science and ICT', FULL, 80)],
+ '2.3': [(16, 'Role of environmental engineers: technology', FULL, 80), (18, 'Role of environmental engineers: data and management', FULL, 80)],
+ '3.3': [(23, 'Layers of the atmosphere', FULL, 82), (27, 'Atmospheric layers against temperature', (.06, .15, .94, .94), 76)],
+ '3.4': [(29, "Earth's water compared with the size of the planet", (.49, .13, .9, .945), 42)],
+ '3.5': [(35, 'Major tectonic plates', (.04, .15, .96, .945), 76)],
+ '3.6': [(38, 'Food chain (left) and food web (right)', (.08, .405, .92, .96), 76), (40, 'Origin, evolution and diversity of the biosphere', FULL, 80)],
+ '4.1': [(43, 'Types of ecosystems', (0, 0, 1, .945), 90)],
+ '4.2': [(45, 'Structure of an ecosystem', (.04, .03, .97, .93), 72)],
+ '5.4': [(52, 'Genetic, species and ecological diversity', (.1, .28, .9, .9), 68)],
+ '5.5': [(58, 'Biodiversity as a source of resources and well-being', FULL, 80)],
+ '5.6': [(62, 'How an introduced species becomes invasive', FULL, 82)],
+ '6.': [(68, 'The four types of ecosystem services', FULL, 88)],
+ '7.2': [(74, 'The water cycle', (.15, .17, .85, .94), 76)],
+ '7.3': [(80, 'The carbon cycle: four key steps', FULL, 86)],
+ '7.4': [(84, 'The nitrogen cycle: four key stages', FULL, 86)],
+}, 2: {
+ '1.2': [(6, 'Wastewater and its sources', (.02, .345, .98, .97), 80), (9, 'Types of water pollutants', (0, .08, 1, .945), 84)],
+ '1.4': [(12, 'ThOD, COD and BOD compared', FULL, 84)],
+ '1.5': [(16, 'The four categories of drinking-water quality', FULL, 80)],
+ '1.6': [(20, 'Water treatment systems and processes', FULL, 88), (26, 'Types of sedimentation', FULL, 82)],
+ '1.7': [(28, 'Water hardness and softening', FULL, 84), (30, 'Softening and filtration: processes and types', FULL, 84)],
+ '2.1': [(35, 'Composition of air', (.615, .17, .995, .72), 46)],
+ '2.4': [(53, 'AQI categories and pollutant breakpoints (India)', (.02, .42, .98, .94), 88), (54, 'Health statements for each AQI category', (.05, .34, .95, .94), 82)],
+ '3.2': [(58, 'Noise levels of common sources', (.28, .11, .84, .96), 62)],
+ '3.5': [(78, 'Noise control at the source', (.08, .08, .92, .945), 76), (80, 'Noise control in the transmission path', (.04, .08, .96, .945), 82), (81, 'Sound barriers along roads', (.02, .28, .98, .9), 78)],
+ '4.2': [(94, 'How municipal solid waste is disposed of', FULL, 84)],
+ '4.3': [(97, 'Biodegradable and non-biodegradable industrial waste', FULL, 82), (100, 'Hazardous solid waste in India', FULL, 82)],
+ '4.4': [(109, 'CPCB colour-coded bins for biomedical waste', (.03, .11, .97, .945), 74)],
+}}
+FIGS[1]['6'] = FIGS[1].pop('6.'); FIGS[1]['6.'] = FIGS[1].pop('6')
